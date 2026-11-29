@@ -1,0 +1,9 @@
+name = "magic"
+main = "src/index.js"
+compatibility_date = "2026-11-29"
+workers_dev = true
+
+[assets]
+directory = "."
+binding = "ASSETS"
+not_found_handling = "404-page"
