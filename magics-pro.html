@@ -3,222 +3,257 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>الکتریکی امین یراقی | تجربه صورتی و خلاقانه صنعت برق</title>
+    <title>گل فروشی مریم بانو</title>
     <style>
-        /* CSS Variables for Pink & Dark Neon Theme */
-        :root {
-            --pink-neon: #ff2a85;
-            --pink-glow: #ff007f;
-            --pink-light: #ffb6c1;
-            --pink-dark: #4a0e2e;
-            --bg-dark: #0a050c;
-            --bg-card: #180b1a;
-            --text-light: #fff5f8;
-            --text-muted: #d4a5bc;
-            --border-glow: rgba(255, 42, 133, 0.3);
-        }
-
-        /* Reset & Base Styles */
+        /* CSS Reset & Variables */
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            transition: all 0.3s ease;
+            font-family: Vazirmatn, Vazir, Tahoma, sans-serif;
+        }
+
+        :root {
+            --primary-green: #1b4332;
+            --medium-green: #2d6a4f;
+            --light-green: #d8f3dc;
+            --soft-bg: #f4f7f5;
+            --accent-yellow: #ffca3a;
+            --dark-yellow: #e5a93b;
+            --text-dark: #1c251f;
+            --text-light: #ffffff;
+            --card-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            --transition: all 0.3s ease;
         }
 
         body {
-            font-family: Vazirmatn, Vazir, Tahoma, sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-light);
+            background-color: var(--soft-bg);
+            color: var(--text-dark);
             line-height: 1.8;
             overflow-x: hidden;
-            /* Subtle grid pattern representing electrical circuits */
-            background-image: 
-                radial-gradient(circle at 20% 30%, rgba(255, 42, 133, 0.08) 0%, transparent 40%),
-                radial-gradient(circle at 80% 70%, rgba(255, 42, 133, 0.08) 0%, transparent 40%),
-                linear-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.01) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
         }
 
-        /* Container */
-        .container {
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
+        input, button, select, textarea {
+            font-family: inherit;
         }
 
         /* Header & Navigation */
         header {
-            background-color: rgba(10, 5, 12, 0.85);
+            background-color: rgba(27, 67, 50, 0.95);
             backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border-glow);
             position: sticky;
             top: 0;
             z-index: 1000;
+            border-bottom: 3px solid var(--accent-yellow);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
         }
 
         .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 15px 0;
+            padding: 15px 20px;
         }
 
         .logo {
             display: flex;
             align-items: center;
             gap: 10px;
-            font-weight: 900;
-            font-size: 1.5rem;
-            color: var(--pink-neon);
-            text-shadow: 0 0 10px var(--pink-glow);
             text-decoration: none;
+            color: var(--accent-yellow);
+            font-size: 1.5rem;
+            font-weight: 800;
         }
 
-        .logo-icon {
+        .logo svg {
+            fill: var(--accent-yellow);
             width: 35px;
             height: 35px;
-            background: var(--pink-neon);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 0 15px var(--pink-glow);
         }
 
-        .logo-icon svg {
-            fill: var(--bg-dark);
-            width: 20px;
-            height: 20px;
-        }
-
-        nav ul {
+        .nav-menu {
             display: flex;
             list-style: none;
             gap: 25px;
         }
 
-        nav a {
+        .nav-menu a {
             color: var(--text-light);
             text-decoration: none;
-            font-size: 0.95rem;
             font-weight: 500;
+            transition: var(--transition);
+            font-size: 0.95rem;
             position: relative;
             padding: 5px 0;
         }
 
-        nav a::after {
+        .nav-menu a::after {
             content: '';
             position: absolute;
             bottom: 0;
-            left: 0;
+            right: 0;
             width: 0;
             height: 2px;
-            background-color: var(--pink-neon);
-            box-shadow: 0 0 8px var(--pink-glow);
-            transition: width 0.3s ease;
+            background-color: var(--accent-yellow);
+            transition: var(--transition);
         }
 
-        nav a:hover {
-            color: var(--pink-neon);
-            text-shadow: 0 0 5px rgba(255, 42, 133, 0.5);
+        .nav-menu a:hover {
+            color: var(--accent-yellow);
         }
 
-        nav a:hover::after {
+        .nav-menu a:hover::after {
             width: 100%;
+        }
+
+        .cta-btn {
+            background-color: var(--accent-yellow);
+            color: var(--primary-green);
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            border: 2px solid var(--accent-yellow);
+            box-shadow: 0 4px 10px rgba(255, 202, 58, 0.3);
+        }
+
+        .cta-btn:hover {
+            background-color: transparent;
+            color: var(--accent-yellow);
         }
 
         /* Hero Section */
         .hero {
-            padding: 100px 0 80px;
-            text-align: center;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--medium-green) 100%);
+            color: var(--text-light);
+            padding: 100px 20px 120px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: radial-gradient(var(--accent-yellow) 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.05;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 50px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            line-height: 1.3;
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        .hero-content h1 span {
+            color: var(--accent-yellow);
             position: relative;
         }
 
-        .hero-badge {
-            display: inline-block;
-            background: rgba(255, 42, 133, 0.15);
-            border: 1px solid var(--pink-neon);
-            color: var(--pink-light);
-            padding: 6px 18px;
-            border-radius: 50px;
-            font-size: 0.85rem;
-            margin-bottom: 25px;
-            box-shadow: 0 0 15px rgba(255, 42, 133, 0.1);
-            animation: pulse 2s infinite;
+        .hero-content p {
+            font-size: 1.15rem;
+            margin-bottom: 35px;
+            color: var(--light-green);
+            max-width: 600px;
+            text-align: justify;
         }
 
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(255, 42, 133, 0.4); }
-            70% { box-shadow: 0 0 0 10px rgba(255, 42, 133, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(255, 42, 133, 0); }
-        }
-
-        .hero h1 {
-            font-size: 3.5rem;
-            font-weight: 900;
-            margin-bottom: 20px;
-            line-height: 1.3;
-            background: linear-gradient(45deg, #fff, var(--pink-light), var(--pink-neon));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 30px rgba(255, 42, 133, 0.2);
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            color: var(--text-muted);
-            max-width: 700px;
-            margin: 0 auto 40px;
-        }
-
-        .cta-group {
+        .hero-buttons {
             display: flex;
-            justify-content: center;
             gap: 15px;
         }
 
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 12px 30px;
-            border-radius: 8px;
-            font-weight: 600;
-            text-decoration: none;
-            cursor: pointer;
-            font-size: 1rem;
-        }
-
         .btn-primary {
-            background-color: var(--pink-neon);
-            color: var(--bg-dark);
-            box-shadow: 0 0 20px var(--pink-glow);
+            background-color: var(--accent-yellow);
+            color: var(--primary-green);
+            padding: 14px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(255, 202, 58, 0.4);
         }
 
         .btn-primary:hover {
-            background-color: #ff55a0;
-            box-shadow: 0 0 30px var(--pink-glow);
+            background-color: #ffd662;
             transform: translateY(-2px);
         }
 
         .btn-secondary {
             background-color: transparent;
-            color: var(--pink-light);
-            border: 1px solid var(--pink-neon);
+            color: var(--text-light);
+            padding: 14px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: var(--transition);
         }
 
         .btn-secondary:hover {
-            background-color: rgba(255, 42, 133, 0.1);
-            transform: translateY(-2px);
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: var(--text-light);
         }
 
-        /* Creative Concept Section (Why Pink?) */
-        .concept-section {
-            padding: 60px 0;
-            background: linear-gradient(180deg, transparent, var(--bg-card), transparent);
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-circle {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, var(--accent-yellow) 0%, var(--dark-yellow) 100%);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .hero-circle svg {
+            width: 200px;
+            height: 200px;
+            fill: var(--primary-green);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
         }
 
         .section-title {
@@ -228,8 +263,8 @@
 
         .section-title h2 {
             font-size: 2.2rem;
+            color: var(--primary-green);
             font-weight: 800;
-            color: var(--text-light);
             position: relative;
             display: inline-block;
             padding-bottom: 15px;
@@ -239,141 +274,172 @@
             content: '';
             position: absolute;
             bottom: 0;
-            left: 25%;
-            width: 50%;
-            height: 3px;
-            background: var(--pink-neon);
-            box-shadow: 0 0 10px var(--pink-glow);
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-yellow);
             border-radius: 2px;
         }
 
         .section-title p {
-            color: var(--text-muted);
-            margin-top: 15px;
+            color: #666;
+            margin-top: 10px;
             font-size: 1rem;
         }
 
-        .grid-3 {
+        .features-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 30px;
         }
 
-        .concept-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-glow);
+        .feature-card {
+            background-color: var(--text-light);
             border-radius: 15px;
-            padding: 35px;
+            padding: 35px 25px;
             text-align: center;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            border-top: 4px solid var(--medium-green);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            border-top-color: var(--accent-yellow);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background-color: var(--light-green);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px auto;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover .feature-icon {
+            background-color: var(--accent-yellow);
+        }
+
+        .feature-icon svg {
+            width: 35px;
+            height: 35px;
+            fill: var(--primary-green);
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .feature-card p {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Products / Gallery Section */
+        .products-section {
+            background-color: #edf2ee;
+            padding: 80px 20px;
+        }
+
+        .products-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .product-card {
+            background-color: var(--text-light);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+        }
+
+        .product-visual {
+            height: 240px;
+            background-color: var(--light-green);
+            display: flex;
+            justify-content: center;
+            align-items: center;
             position: relative;
             overflow: hidden;
         }
 
-        .concept-card::before {
+        .product-visual::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: linear-gradient(90deg, transparent, var(--pink-neon), transparent);
+            width: 120%;
+            height: 120%;
+            background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 70%);
         }
 
-        .concept-icon {
-            width: 70px;
-            height: 70px;
-            background: rgba(255, 42, 133, 0.1);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 25px;
-            border: 1px solid rgba(255, 42, 133, 0.3);
+        .product-visual svg {
+            width: 120px;
+            height: 120px;
+            fill: var(--medium-green);
+            z-index: 1;
+            transition: var(--transition);
         }
 
-        .concept-icon svg {
-            width: 35px;
-            height: 35px;
-            fill: var(--pink-neon);
+        .product-card:hover .product-visual svg {
+            transform: scale(1.1) rotate(5deg);
+            fill: var(--primary-green);
         }
 
-        .concept-card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 15px;
-            color: var(--pink-light);
-        }
-
-        .concept-card p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
-
-        /* Products Showcase (Creative Grid) */
-        .products-section {
-            padding: 80px 0;
-        }
-
-        .product-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 25px;
-        }
-
-        .product-card {
-            background: rgba(24, 11, 26, 0.5);
-            border: 1px solid rgba(255, 42, 133, 0.15);
-            border-radius: 12px;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            position: relative;
-        }
-
-        .product-card:hover {
-            border-color: var(--pink-neon);
-            box-shadow: 0 0 20px rgba(255, 42, 133, 0.15);
-            transform: translateY(-5px);
-        }
-
-        .product-tag {
+        .product-badge {
             position: absolute;
             top: 15px;
             right: 15px;
-            background: var(--pink-dark);
-            color: var(--pink-light);
-            border: 1px solid var(--pink-neon);
-            padding: 2px 10px;
+            background-color: var(--accent-yellow);
+            color: var(--primary-green);
+            padding: 5px 12px;
             border-radius: 20px;
-            font-size: 0.75rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            z-index: 2;
         }
 
-        .product-image-placeholder {
-            height: 160px;
-            background: linear-gradient(135deg, #180b1a, #301225);
-            border-radius: 8px;
-            margin-bottom: 20px;
+        .product-info {
+            padding: 25px;
             display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 1px dashed rgba(255, 42, 133, 0.2);
+            flex-direction: column;
+            flex-grow: 1;
         }
 
-        .product-image-placeholder svg {
-            width: 50px;
-            height: 50px;
-            fill: rgba(255, 42, 133, 0.4);
-        }
-
-        .product-card h3 {
-            font-size: 1.15rem;
+        .product-info h3 {
+            font-size: 1.3rem;
+            color: var(--primary-green);
             margin-bottom: 10px;
-            color: var(--text-light);
+            font-weight: 700;
         }
 
-        .product-card p {
+        .product-info p {
+            color: #666;
             font-size: 0.9rem;
-            color: var(--text-muted);
             margin-bottom: 20px;
             flex-grow: 1;
         }
@@ -382,65 +448,81 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-top: 1px solid rgba(255, 42, 133, 0.1);
+            border-top: 1px solid #eee;
             padding-top: 15px;
         }
 
-        .product-status {
-            font-size: 0.85rem;
-            color: #00ffcc;
-            display: flex;
-            align-items: center;
-            gap: 5px;
+        .product-price {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--medium-green);
         }
 
-        .product-status::before {
-            content: '';
-            width: 8px;
-            height: 8px;
-            background-color: #00ffcc;
-            border-radius: 50%;
-            display: inline-block;
-            box-shadow: 0 0 8px #00ffcc;
+        .product-price span {
+            font-size: 0.8rem;
+            color: #777;
+            font-weight: normal;
+            margin-right: 3px;
         }
 
-        .product-link {
-            color: var(--pink-neon);
+        .order-btn {
+            background-color: var(--primary-green);
+            color: var(--text-light);
+            padding: 8px 16px;
+            border-radius: 8px;
             text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 600;
+            font-size: 0.85rem;
+            font-weight: 700;
+            transition: var(--transition);
         }
 
-        .product-link:hover {
-            text-shadow: 0 0 8px var(--pink-glow);
+        .order-btn:hover {
+            background-color: var(--accent-yellow);
+            color: var(--primary-green);
         }
 
         /* About Section */
-        .about-section {
-            padding: 80px 0;
-            background: radial-gradient(circle at 50% 50%, rgba(74, 14, 46, 0.3) 0%, transparent 70%);
+        .about {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
         }
 
-        .about-wrapper {
-            display: flex;
+        .about-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 60px;
             align-items: center;
-            gap: 50px;
-            flex-wrap: wrap;
         }
 
-        .about-content {
-            flex: 1 1 500px;
+        .about-visual {
+            background-color: var(--light-green);
+            border-radius: 30px;
+            padding: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            border: 3px dashed var(--accent-yellow);
         }
 
-        .about-content h3 {
-            font-size: 1.8rem;
-            color: var(--pink-light);
+        .about-visual svg {
+            width: 200px;
+            height: 200px;
+            fill: var(--medium-green);
+        }
+
+        .about-content h2 {
+            font-size: 2.2rem;
+            color: var(--primary-green);
+            font-weight: 800;
             margin-bottom: 20px;
         }
 
         .about-content p {
-            color: var(--text-muted);
-            margin-bottom: 20px;
+            color: #444;
+            font-size: 1.05rem;
+            margin-bottom: 25px;
             text-align: justify;
         }
 
@@ -448,352 +530,353 @@
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 20px;
-            margin-top: 35px;
+            margin-top: 30px;
         }
 
         .stat-item {
-            background: rgba(255, 42, 133, 0.05);
-            border: 1px solid rgba(255, 42, 133, 0.1);
-            border-radius: 8px;
-            padding: 15px;
             text-align: center;
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            border-bottom: 3px solid var(--accent-yellow);
         }
 
         .stat-number {
             font-size: 1.8rem;
             font-weight: 800;
-            color: var(--pink-neon);
+            color: var(--primary-green);
             display: block;
-            margin-bottom: 5px;
         }
 
         .stat-label {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-        }
-
-        .about-graphic {
-            flex: 1 1 400px;
-            display: flex;
-            justify-content: center;
-            position: relative;
-        }
-
-        /* Creative Circuit Graphic */
-        .circuit-art {
-            width: 300px;
-            height: 300px;
-            border: 2px solid var(--pink-neon);
-            border-radius: 50%;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 0 30px rgba(255, 42, 133, 0.2);
-            animation: rotate 20s linear infinite;
-        }
-
-        @keyframes rotate {
-            100% { transform: rotate(360deg); }
-        }
-
-        .circuit-art::before {
-            content: '';
-            position: absolute;
-            width: 80%;
-            height: 80%;
-            border: 1px dashed var(--pink-light);
-            border-radius: 50%;
-        }
-
-        .circuit-center {
-            width: 100px;
-            height: 100px;
-            background: var(--pink-neon);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 0 40px var(--pink-glow);
-            animation: counter-rotate 20s linear infinite;
-        }
-
-        @keyframes counter-rotate {
-            100% { transform: rotate(-360deg); }
-        }
-
-        .circuit-center svg {
-            width: 50px;
-            height: 50px;
-            fill: var(--bg-dark);
+            font-size: 0.85rem;
+            color: #666;
         }
 
         /* Contact & Info Section */
-        .contact-section {
-            padding: 80px 0;
-            border-top: 1px solid var(--border-glow);
+        .contact-info-section {
+            background-color: var(--primary-green);
+            color: var(--text-light);
+            padding: 80px 20px;
+            border-top: 5px solid var(--accent-yellow);
         }
 
-        .contact-grid {
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 40px;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 50px;
         }
 
-        .contact-info h3 {
-            font-size: 1.8rem;
-            color: var(--pink-light);
-            margin-bottom: 25px;
+        .contact-details h2 {
+            font-size: 2rem;
+            color: var(--accent-yellow);
+            margin-bottom: 20px;
+            font-weight: 800;
         }
 
-        .contact-details {
+        .contact-details p {
+            color: var(--light-green);
+            margin-bottom: 35px;
+            font-size: 1.05rem;
+        }
+
+        .contact-list {
             list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
         }
 
-        .contact-details li {
+        .contact-item {
             display: flex;
             align-items: flex-start;
             gap: 15px;
-            margin-bottom: 20px;
-            color: var(--text-muted);
         }
 
-        .contact-details svg {
-            width: 24px;
-            height: 24px;
-            fill: var(--pink-neon);
+        .contact-icon {
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
             flex-shrink: 0;
-            margin-top: 3px;
         }
 
-        .contact-details strong {
+        .contact-icon svg {
+            width: 22px;
+            height: 22px;
+            fill: var(--accent-yellow);
+        }
+
+        .contact-text h4 {
+            font-size: 1rem;
             color: var(--text-light);
-            display: block;
-            margin-bottom: 4px;
+            margin-bottom: 3px;
         }
 
-        .example-badge {
-            background-color: #3a1a2e;
-            color: #ff9ebb;
-            border: 1px solid #6a2a4e;
-            font-size: 0.75rem;
-            padding: 2px 8px;
-            border-radius: 4px;
-            display: inline-block;
-            margin-right: 10px;
+        .contact-text p {
+            color: var(--light-green);
+            margin-bottom: 0;
+            font-size: 0.95rem;
+        }
+
+        .working-hours {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .working-hours h3 {
+            font-size: 1.4rem;
+            color: var(--accent-yellow);
+            margin-bottom: 20px;
+            font-weight: 700;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .hours-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .hours-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.95rem;
+        }
+
+        .hours-row span:first-child {
+            color: var(--light-green);
+        }
+
+        .hours-row span:last-child {
+            font-weight: 700;
         }
 
         /* Footer */
         footer {
-            background-color: #050206;
-            padding: 30px 0;
-            border-top: 1px solid rgba(255, 42, 133, 0.1);
+            background-color: #112c21;
+            color: #8fa399;
+            padding: 30px 20px;
             text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
             font-size: 0.9rem;
-            color: var(--text-muted);
         }
 
         footer p {
             margin-bottom: 10px;
         }
 
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            margin-top: 15px;
-        }
-
-        .footer-links a {
-            color: var(--pink-light);
+        footer a {
+            color: var(--accent-yellow);
             text-decoration: none;
+            font-weight: 700;
         }
 
-        .footer-links a:hover {
-            color: var(--pink-neon);
-        }
-
-        /* Responsive Adjustments */
-        @media (max-width: 768px) {
-            .nav-container {
-                flex-direction: column;
-                gap: 15px;
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
             }
 
-            .hero h1 {
-                font-size: 2.3rem;
+            .hero-content p {
+                margin: 0 auto 35px auto;
             }
 
-            .hero p {
-                font-size: 1rem;
-            }
-
-            .cta-group {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .btn {
-                width: 100%;
-                max-width: 300px;
+            .hero-buttons {
                 justify-content: center;
             }
 
-            .about-wrapper {
-                flex-direction: column-reverse;
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .about-visual {
+                order: 2;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none; /* In a real app, a hamburger menu would be here */
+            }
+
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-circle {
+                width: 260px;
+                height: 260px;
+            }
+
+            .hero-circle svg {
+                width: 140px;
+                height: 140px;
             }
         }
     </style>
 </head>
 <body>
 
-    <!-- Header -->
+    <!-- Header & Navigation -->
     <header>
-        <div class="container nav-container">
+        <div class="nav-container">
             <a href="#" class="logo">
-                <div class="logo-icon">
-                    <!-- Lightning Bolt Icon -->
-                    <svg viewBox="0 0 24 24">
-                        <path d="M19 9h-4V3H9v9h4v9z"/>
-                    </svg>
-                </div>
-                <span>برق امین یراقی</span>
+                <svg viewBox="0 0 24 24">
+                    <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A1.5,1.5 0 0,1 13.5,5.5A1.5,1.5 0 0,1 12,7A1.5,1.5 0 0,1 10.5,5.5A1.5,1.5 0 0,1 12,4M12,18A1.5,1.5 0 0,1 10.5,16.5A1.5,1.5 0 0,1 12,15A1.5,1.5 0 0,1 13.5,16.5A1.5,1.5 0 0,1 12,18M16.5,13.5A1.5,1.5 0 0,1 15,12A1.5,1.5 0 0,1 16.5,10.5A1.5,1.5 0 0,1 18,12A1.5,1.5 0 0,1 16.5,13.5M7.5,13.5A1.5,1.5 0 0,1 6,12A1.5,1.5 0 0,1 7.5,10.5A1.5,1.5 0 0,1 9,12A1.5,1.5 0 0,1 7.5,13.5M12,9A3,3 0 0,1 15,12A3,3 0 0,1 12,15A3,3 0 0,1 9,12A3,3 0 0,1 12,9Z" />
+                </svg>
+                <span>مریم بانو</span>
             </a>
-            <nav>
-                <ul>
-                    <li><a href="#home">صفحه اصلی</a></li>
-                    <li><a href="#why-pink">چرا صورتی؟</a></li>
-                    <li><a href="#products">محصولات خلاقانه</a></li>
-                    <li><a href="#about">درباره ما</a></li>
-                    <li><a href="#contact">ارتباط با ما</a></li>
-                </ul>
-            </nav>
+            <ul class="nav-menu">
+                <li><a href="#">صفحه اصلی</a></li>
+                <li><a href="#products">محصولات ما</a></li>
+                <li><a href="#features">ویژگی‌ها</a></li>
+                <li><a href="#about">درباره ما</a></li>
+                <li><a href="#contact">تماس با ما</a></li>
+            </ul>
+            <a href="#contact" class="cta-btn">سفارش تلفنی</a>
         </div>
     </header>
 
     <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="container">
-            <span class="hero-badge">⚡ جریان خلاقیت در رگ‌های صنعت برق</span>
-            <h1>انرژی، نور و تخصص<br>با چاشنی تمایز و نوآوری صورتی</h1>
-            <p>فروشگاه برق امین یراقی (امین یرقی) با تلفیق هنر نورپردازی مدرن و تجهیزات الکتریکی استاندارد، فضایی متمایز و خلاقانه برای انتخاب بهترین‌ها فراهم آورده است.</p>
-            <div class="cta-group">
-                <a href="#products" class="btn btn-primary">
-                    <span>مشاهده محصولات خلاقانه</span>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
-                </a>
-                <a href="#contact" class="btn btn-secondary">مشاوره فنی رایگان</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Creative Concept Section -->
-    <section id="why-pink" class="concept-section">
-        <div class="container">
-            <div class="section-title">
-                <h2>چرا صورتی؟ ایده خلاقانه ما</h2>
-                <p>ما کلیشه‌های خاکستری و سنتی بازار برق را شکسته‌ایم تا هیجان و انرژی واقعی الکتریسیته را نشان دهیم.</p>
-            </div>
-            <div class="grid-3">
-                <!-- Card 1 -->
-                <div class="concept-card">
-                    <div class="concept-icon">
-                        <!-- Neon Bulb -->
-                        <svg viewBox="0 0 24 24">
-                            <path d="M12 2C7.58 2 4 5.58 4 10c0 2.76 1.4 5.19 3.5 6.62V19c0 1.1.9 2 2 2h5c1.1 0 2-.9 2-2v-2.38c2.1-1.43 3.5-3.86 3.5-6.62 0-4.42-3.58-8-8-8zm1.5 14h-3v-1h3v1zm0-2h-3v-1h3v1z"/>
-                        </svg>
-                    </div>
-                    <h3>انرژی و جریان نوین</h3>
-                    <p>رنگ صورتی نئونی نمادی از فرکانس‌های بالای انرژی، پویایی و تفکر مدرن در طراحی دکوراسیون و نورپردازی است.</p>
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>طراوت و زیبایی با <br><span>گل‌ فروشی مریم بانو</span></h1>
+                <p>با انتخاب زیباترین و تازه‌ترین گل‌های طبیعی، لحظات خاص زندگی خود را ماندگار کنید. مریم بانو با طراحی‌های منحصر‌به‌فرد و هنرمندانه، عشق و لبخند را به عزیزان شما هدیه می‌دهد.</p>
+                <div class="hero-buttons">
+                    <a href="#products" class="btn-primary">مشاهده محصولات</a>
+                    <a href="#about" class="btn-secondary">داستان مریم بانو</a>
                 </div>
-                <!-- Card 2 -->
-                <div class="concept-card">
-                    <div class="concept-icon">
-                        <!-- Shield/Safety -->
-                        <svg viewBox="0 0 24 24">
-                            <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/>
-                        </svg>
-                    </div>
-                    <h3>ایمنی در پوشش زیبایی</h3>
-                    <p>تمام تجهیزات ارائه شده دارای بالاترین استانداردهای ایمنی ملی و بین‌المللی هستند؛ زیبایی هرگز فدای امنیت نمی‌شود.</p>
-                </div>
-                <!-- Card 3 -->
-                <div class="concept-card">
-                    <div class="concept-icon">
-                        <!-- Sparkles/Design -->
-                        <svg viewBox="0 0 24 24">
-                            <path d="M11.5 9.5L9 15l2.5 5.5L17 15l-5.5-5.5zM20 4l-2.5 5.5L12 4l5.5-5.5L20 4zM6 4L3.5 9.5 1 4l5.5-5.5L6 4z"/>
-                        </svg>
-                    </div>
-                    <h3>تمایز در جزئیات</h3>
-                    <p>از کلید و پریزهای لوکس رنگی تا سیم‌کشی‌های فانتزی شیلددار؛ ما جزئیاتی را داریم که دیگران به آن توجه نمی‌کنند.</p>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-circle">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12,2C11.38,2 10.74,2.15 10.14,2.45C9.3,2.87 8.7,3.65 8.5,4.57C7.5,4.34 6.45,4.5 5.57,5.07C4.64,5.67 4.07,6.68 4.03,7.78C3.06,8.1 2.29,8.85 2.08,9.83C1.8,11.13 2.37,12.43 3.43,13.12C3.12,14.1 3.29,15.18 3.87,16.03C4.46,16.9 5.42,17.43 6.45,17.46C6.79,18.43 7.54,19.2 8.5,19.41C9.83,19.72 11.13,19.13 11.82,18.08C12.46,18.45 13.21,18.6 13.95,18.5C14.88,18.36 15.68,17.78 16.1,16.95C17.07,17.05 18.06,16.67 18.7,15.9C19.46,15 19.6,13.73 19.1,12.63C19.83,11.83 20.1,10.73 19.8,9.7C19.46,8.5 18.43,7.67 17.18,7.57C17.1,6.54 16.5,5.6 15.6,5.07C14.67,4.5 13.5,4.44 12.54,4.9C12.5,3.35 12.3,2 12,2M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9Z" />
+                    </svg>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Products Showcase -->
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="section-title">
+            <h2>چرا گل فروشی مریم بانو؟</h2>
+            <p>ما برای شما بهترین‌ها و باکیفیت‌ترین‌ها را فراهم کرده‌ایم</p>
+        </div>
+        <div class="features-grid">
+            <!-- Feature 1 -->
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A1.5,1.5 0 0,1 13.5,5.5A1.5,1.5 0 0,1 12,7A1.5,1.5 0 0,1 10.5,5.5A1.5,1.5 0 0,1 12,4M12,18A1.5,1.5 0 0,1 10.5,16.5A1.5,1.5 0 0,1 12,15A1.5,1.5 0 0,1 13.5,16.5A1.5,1.5 0 0,1 12,18M16.5,13.5A1.5,1.5 0 0,1 15,12A1.5,1.5 0 0,1 16.5,10.5A1.5,1.5 0 0,1 18,12A1.5,1.5 0 0,1 16.5,13.5M7.5,13.5A1.5,1.5 0 0,1 6,12A1.5,1.5 0 0,1 7.5,10.5A1.5,1.5 0 0,1 9,12A1.5,1.5 0 0,1 7.5,13.5M12,9A3,3 0 0,1 15,12A3,3 0 0,1 12,15A3,3 0 0,1 9,12A3,3 0 0,1 12,9Z" />
+                    </svg>
+                </div>
+                <h3>گل‌های تازه و باطراوت</h3>
+                <p>تمامی گل‌ها روزانه به صورت مستقیم از بهترین باغ‌ها تهیه می‌شوند تا بیشترین ماندگاری را در خانه شما داشته باشند.</p>
+            </div>
+            <!-- Feature 2 -->
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M19,15H17V13H19V15M19,19H17V17H19V19M22,10.5V20A2,2 0 0,1 20,22H4A2,2 0 0,1 2,20V10.5C2,9.5 2.65,8.66 3.56,8.39L11.5,5.4L19.44,8.39C20.35,8.66 21,9.5 21,10.5M11.5,7.6L5,10V20H11.5V7.6M19,10L12.5,7.6V20H19V10Z" />
+                    </svg>
+                </div>
+                <h3>دیزاین اختصاصی و هنری</h3>
+                <p>تیم متخصص ما با سلیقه و خلاقیت بالا، باکس‌ها و دسته‌گل‌هایی متناسب با مناسبت و سلیقه شما طراحی می‌کنند.</p>
+            </div>
+            <!-- Feature 3 -->
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20,8H17V4H3A2,2 0 0,0 1,6V17H3A3,3 0 0,0 6,20A3,3 0 0,0 9,17H15A3,3 0 0,0 18,20A3,3 0 0,0 21,17H23V12L20,8M6,18.5A1.5,1.5 0 1,1 7.5,17A1.5,1.5 0 0,1 6,18.5M17,12V9.5H19.5L21.47,12H17M18,18.5A1.5,1.5 0 1,1 19.5,17A1.5,1.5 0 0,1 18,18.5Z" />
+                    </svg>
+                </div>
+                <h3>ارسال سریع و مطمئن</h3>
+                <p>ارسال در سریع‌ترین زمان ممکن با خودروهای مجهز به سیستم تهویه جهت حفظ کامل سلامت و شادابی گل‌ها.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
     <section id="products" class="products-section">
-        <div class="container">
+        <div class="products-container">
             <div class="section-title">
-                <h2>محصولات و ملزومات الکتریکی</h2>
-                <p>مجموعه‌ای از باکیفیت‌ترین تجهیزات برق صنعتی، ساختمانی و دکوراتیو</p>
+                <h2>محبوب‌ترین محصولات مریم بانو</h2>
+                <p>از میان پرفروش‌ترین کارهای ما، هدیه خود را انتخاب کنید</p>
             </div>
-            <div class="product-grid">
+            <div class="products-grid">
                 <!-- Product 1 -->
                 <div class="product-card">
-                    <span class="product-tag">دکوراتیو</span>
-                    <div class="product-image-placeholder">
-                        <!-- Bulb Icon -->
-                        <svg viewBox="0 0 24 24"><path d="M12 2c-3.86 0-7 3.14-7 7 0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7zm2 15h-4v-1h4v1z"/></svg>
+                    <div class="product-visual">
+                        <span class="product-badge">ویژه</span>
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,19A7,7 0 0,1 5,12A7,7 0 0,1 12,5A7,7 0 0,1 19,12A7,7 0 0,1 12,19M12,7A5,5 0 0,0 7,12A5,5 0 0,0 12,17A5,5 0 0,0 17,12A5,5 0 0,0 12,7Z" />
+                        </svg>
                     </div>
-                    <h3>نئون فلکس و ریسه‌های هوشمند</h3>
-                    <p>ایده‌آل برای نورپردازی‌های خلاقانه داخلی و خارجی با مصرف انرژی فوق‌العاده کم و طول عمر بالا.</p>
-                    <div class="product-footer">
-                        <span class="product-status">موجود در انبار</span>
-                        <a href="#contact" class="product-link">استعلام قیمت ←</a>
+                    <div class="product-info">
+                        <h3>باکس گل رز طلایی</h3>
+                        <p>باکس چرمی لوکس همراه با ۲۰ شاخه رز هلندی ممتاز و تزیینات برگ‌های اکالیپتوس.</p>
+                        <div class="product-footer">
+                            <span class="product-price">۸۵۰,۰۰۰ <span>تومان</span></span>
+                            <a href="#contact" class="order-btn">ثبت سفارش</a>
+                        </div>
                     </div>
                 </div>
                 <!-- Product 2 -->
                 <div class="product-card">
-                    <span class="product-tag">ساختمانی</span>
-                    <div class="product-image-placeholder">
-                        <!-- Switch Icon -->
-                        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>
+                    <div class="product-visual">
+                        <span class="product-badge">پرفروش</span>
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12,3C6.5,3 2,6.5 2,11C2,12.5 2.5,14 3.5,15.2C3.1,16.5 2.2,17.7 1,18.2C2.4,18.2 3.7,17.6 4.7,16.8C6.7,18.2 9.3,19 12,19C17.5,19 22,15.5 22,11C22,6.5 17.5,3 12,3M12,17C7.6,17 4,14.3 4,11C4,7.7 7.6,5 12,5C16.4,5 20,7.7 20,11C20,14.3 16.4,17 12,17Z" />
+                        </svg>
                     </div>
-                    <h3>کلید و پریزهای مدرن و لمسی</h3>
-                    <p>طراحی مینیمال با قاب‌های شیشه‌ای، فلزی و رنگی متناسب با هارمونی دکوراسیون‌های خاص.</p>
-                    <div class="product-footer">
-                        <span class="product-status">موجود در انبار</span>
-                        <a href="#contact" class="product-link">استعلام قیمت ←</a>
+                    <div class="product-info">
+                        <h3>دسته گل بهار نارنج</h3>
+                        <p>ترکیبی شاداب از گل‌های داوودی، آلسترومریا و لیسینتوس با تم رنگی زرد و سفید.</p>
+                        <div class="product-footer">
+                            <span class="product-price">۴۲۰,۰۰۰ <span>تومان</span></span>
+                            <a href="#contact" class="order-btn">ثبت سفارش</a>
+                        </div>
                     </div>
                 </div>
                 <!-- Product 3 -->
                 <div class="product-card">
-                    <span class="product-tag">صنعتی</span>
-                    <div class="product-image-placeholder">
-                        <!-- Cable/Wire Icon -->
-                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                    <div class="product-visual">
+                        <span class="product-badge">جدید</span>
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12,2.69L19.07,9.76L17.66,11.17L12,5.5L6.34,11.17L4.93,9.76L12,2.69M12,8.5L16.24,12.74L14.83,14.15L12,11.33L9.17,14.15L7.76,12.74L12,8.5M12,14.31L14.83,17.12L13.41,18.54L12,17.12L10.59,18.54L9.17,17.12L12,14.31M12,20.12L13.41,21.54L12,22.95L10.59,21.54L12,20.12Z" />
+                        </svg>
                     </div>
-                    <h3>سیم و کابل استاندارد و نسوز</h3>
-                    <p>انواع کابل‌های کواکسیال، شبکه، و برق فشار قوی با هادی مس خالص و روکش‌های مقاوم سیلیکونی.</p>
-                    <div class="product-footer">
-                        <span class="product-status">موجود در انبار</span>
-                        <a href="#contact" class="product-link">استعلام قیمت ←</a>
-                    </div>
-                </div>
-                <!-- Product 4 -->
-                <div class="product-card">
-                    <span class="product-tag">حفاظتی</span>
-                    <div class="product-image-placeholder">
-                        <!-- Fuse/Breaker Icon -->
-                        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/></svg>
-                    </div>
-                    <h3>فیوز و کلیدهای مینیاتوری تندکار</h3>
-                    <p>حفاظت کامل مدارها در برابر اتصال کوتاه و اضافه‌بار با برندهای معتبر و تاییدیه اداره برق.</p>
-                    <div class="product-footer">
-                        <span class="product-status">موجود در انبار</span>
-                        <a href="#contact" class="product-link">استعلام قیمت ←</a>
+                    <div class="product-info">
+                        <h3>سبد گل آفتابگردان</h3>
+                        <p>سبد حصیری سنتی آراسته شده با گل‌های درخشان آفتابگردان و داوودی مینیاتوری.</p>
+                        <div class="product-footer">
+                            <span class="product-price">۶۸۰,۰۰۰ <span>تومان</span></span>
+                            <a href="#contact" class="order-btn">ثبت سفارش</a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -801,96 +884,106 @@
     </section>
 
     <!-- About Section -->
-    <section id="about" class="about-section">
-        <div class="container">
-            <div class="about-wrapper">
-                <div class="about-content">
-                    <h3>داستان شکل‌گیری برق امین یراقی</h3>
-                    <p>فروشگاه برق امین یراقی (امین یرقی) با سال‌ها تجربه در قلب بازار تجهیزات الکتریکی، همواره به دنبال ایجاد تمایز بوده است. ما معتقدیم که سیستم‌های الکتریکی و روشنایی، صرفاً ابزارهای فنی نیستند، بلکه شریان‌های حیاتی زیبایی و امنیت در هر سازه‌ای به شمار می‌روند.</p>
-                    <p>رویکرد خلاقانه ما در انتخاب رنگ صورتی به عنوان نماد سازمانی، نشان‌دهنده تعهد ما به نوآوری، پویایی و نگاهی تازه به صنعتی است که معمولاً خاکستری و بی‌روح تلقی می‌شود. ما بهترین برندهای سیم، کابل، کلید و پریز و ملزومات روشنایی را با ضمانت اصالت کالا به شما تقدیم می‌کنیم.</p>
-                    
-                    <div class="about-stats">
-                        <div class="stat-item">
-                            <span class="stat-number">+۱۰</span>
-                            <span class="stat-label">سال تجربه تخصصی</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-number">+۱۵۰۰</span>
-                            <span class="stat-label">پروژه موفق تامین برق</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-number">۱۰۰٪</span>
-                            <span class="stat-label">ضمانت اصالت کالا</span>
-                        </div>
+    <section id="about" class="about">
+        <div class="about-grid">
+            <div class="about-visual">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,5A1.5,1.5 0 0,1 13.5,6.5A1.5,1.5 0 0,1 12,8A1.5,1.5 0 0,1 10.5,6.5A1.5,1.5 0 0,1 12,5M12,19A1.5,1.5 0 0,1 10.5,17.5A1.5,1.5 0 0,1 12,16A1.5,1.5 0 0,1 13.5,17.5A1.5,1.5 0 0,1 12,19M16.5,13A1.5,1.5 0 0,1 15,11.5A1.5,1.5 0 0,1 16.5,10A1.5,1.5 0 0,1 18,11.5A1.5,1.5 0 0,1 16.5,13M7.5,13A1.5,1.5 0 0,1 6,11.5A1.5,1.5 0 0,1 7.5,10A1.5,1.5 0 0,1 9,11.5A1.5,1.5 0 0,1 7.5,13Z" />
+                </svg>
+            </div>
+            <div class="about-content">
+                <h2>داستان گلفروشی مریم بانو</h2>
+                <p>گلفروشی مریم بانو از سال ۱۳۹۵ با هدف ترویج فرهنگ هدیه دادن گل و ایجاد حس خوب در میان شهروندان آغاز به کار کرد. ما در مریم بانو معتقدیم هر گل داستانی برای گفتن دارد و می‌تواند عمیق‌ترین احساسات انسانی را بدون کلام منتقل کند.</p>
+                <p>تیم ما متشکل از طراحان خلاق و کارشناسان گیاه‌شناسی است که همواره تلاش می‌کنند با ترکیب رنگ‌های زردِ پرانرژی و سبزِ آرامش‌بخش طبیعت، آثاری خلق کنند که چشم‌ها را خیره و دل‌ها را شاد کند.</p>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">+۵۰۰۰</span>
+                        <span class="stat-label">مشتری راضی</span>
                     </div>
-                </div>
-                <div class="about-graphic">
-                    <div class="circuit-art">
-                        <div class="circuit-center">
-                            <!-- Power Icon -->
-                            <svg viewBox="0 0 24 24">
-                                <path d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C18.14 7.54 19 9.66 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.34.86-4.46 2.59-6.41L6.17 5.17C4.23 7.29 3 10.19 3 13c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.81-1.23-5.71-3.17-7.83z"/>
-                            </svg>
-                        </div>
+                    <div class="stat-item">
+                        <span class="stat-number">+۷</span>
+                        <span class="stat-label">سال تجربه</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">+۱۵۰</span>
+                        <span class="stat-label">طرح متنوع</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact-section">
-        <div class="container">
-            <div class="contact-grid">
-                <div class="contact-info">
-                    <h3>با ما در جریان باشید!</h3>
-                    <p style="color: var(--text-muted); margin-bottom: 30px;">جهت دریافت مشاوره فنی برای پروژه‌های ساختمانی و صنعتی، استعلام قیمت به‌روز و ثبت سفارشات با ما در تماس باشید.</p>
-                    <ul class="contact-details">
-                        <li>
-                            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                            <div>
-                                <strong>آدرس فروشگاه</strong>
-                                <span class="example-badge">نمونه فرضی</span> تهران، لاله زار نو، کوچه امین، پلاک ۱۲، فروشگاه برق امین یراقی
-                            </div>
-                        </li>
-                        <li>
-                            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-                            <div>
-                                <strong>تلفن‌های تماس</strong>
-                                <span class="example-badge">نمونه فرضی</span> ۰۲۱-۳۳۹۹۰۰۱۱ | ۰۹۱۲-۳۴۵۶۷۸۹
-                            </div>
-                        </li>
-                        <li>
-                            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-                            <div>
-                                <strong>پست الکترونیک</strong>
-                                <span class="example-badge">نمونه فرضی</span> info@aminyaraghi-electric.com
-                            </div>
-                        </li>
-                    </ul>
+    <!-- Contact & Info Section -->
+    <section id="contact" class="contact-info-section">
+        <div class="contact-container">
+            <div class="contact-details">
+                <h2>با ما در ارتباط باشید</h2>
+                <p>جهت ثبت سفارش‌های خاص، مشاوره خرید و یا هماهنگی برای مراسم‌های خود، می‌توانید از راه‌های زیر با ما در تماس باشید. مشتاق شنیدن صدای گرم شما هستیم.</p>
+                
+                <div class="contact-list">
+                    <!-- Item 1 -->
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z" />
+                            </svg>
+                        </div>
+                        <div class="contact-text">
+                            <h4>شماره تماس (نمونه)</h4>
+                            <p>۰۲۱-۱۲۳۴۵۶۷۸ / ۰۹۱۲-۳۴۵۶۷۸۹</p>
+                        </div>
+                    </div>
+                    <!-- Item 2 -->
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12,2A10,10 0 0,0 2,12C2,16.58 5,20.46 9,21.78C9,21.8 9,21.8 9,21.82C9,22 8.88,22.14 8.77,22.25C8.58,22.44 8.5,22.7 8.6,22.94C8.7,23.18 8.93,23.33 9.19,23.33H14.81C15.07,23.33 15.3,23.18 15.4,22.94C15.5,22.7 15.42,22.44 15.23,22.25C15.12,22.14 15,22 15,21.82C15,21.8 15,21.8 15,21.78C19,20.46 22,16.58 22,12A10,10 0 0,0 12,2M12,18A6,6 0 1,1 18,12A6,6 0 0,1 12,18Z" />
+                            </svg>
+                        </div>
+                        <div class="contact-text">
+                            <h4>نشانی گالری (نمونه)</h4>
+                            <p>تهران، خیابان ولیعصر، نرسیده به میدان ونک، پلاک ۱۲۳</p>
+                        </div>
+                    </div>
+                    <!-- Item 3 -->
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M20,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V6A2,2 0 0,0 20,4M20,8L12,13L4,8V6L12,11L20,6V8Z" />
+                            </svg>
+                        </div>
+                        <div class="contact-text">
+                            <h4>پست الکترونیک (نمونه)</h4>
+                            <p>info@maryambanoo-flower.com</p>
+                        </div>
+                    </div>
                 </div>
-                <div style="display: flex; flex-direction: column; justify-content: center; background: var(--bg-card); border: 1px solid var(--border-glow); border-radius: 15px; padding: 30px; text-align: center;">
-                    <div style="font-size: 3rem; margin-bottom: 15px;">💡</div>
-                    <h4 style="color: var(--pink-light); margin-bottom: 15px; font-size: 1.3rem;">مشاوره مستقیم در پیام‌رسان‌ها</h4>
-                    <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px;">با کلیک روی دکمه زیر می‌توانید لیست اقلام مورد نیاز خود را در شبکه‌های اجتماعی برای کارشناسان ما ارسال کنید تا در سریع‌ترین زمان پیش‌فاکتور صادر شود.</p>
-                    <a href="#contact" class="btn btn-primary" style="align-self: center;">ارسال لیست خرید در شبکه‌های اجتماعی</a>
-                </div>
+            </div>
+
+            <div class="working-hours">
+                <h3>ساعات کاری گالری</h3>
+                <ul class="hours-list">
+                    <li class="hours-row">
+                        <span>شنبه تا چهارشنبه</span>
+                        <span>۹:۰۰ صبح تا ۹:۰۰ شب</span>
+                    </li>
+                    <li class="hours-row">
+                        <span>پنجشنبه‌ها</span>
+                        <span>۹:۰۰ صبح تا ۱۰:۰۰ شب</span>
+                    </li>
+                    <li class="hours-row">
+                        <span>جمعه‌ها و ایام تعطیل</span>
+                        <span>۱۰:۰۰ صبح تا ۶:۰۰ عصر</span>
+                    </li>
+                </ul>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
     <footer>
-        <div class="container">
-            <p>© کلیه حقوق مادی و معنوی این وب‌سایت متعلق به فروشگاه برق امین یراقی (امین یرقی) می‌باشد.</p>
-            <p style="font-size: 0.8rem; color: rgba(255, 42, 133, 0.6);">طراحی خلاقانه و متمایز با تم صورتی نئون | تمامی اطلاعات تماس و آدرس‌ها به عنوان نمونه فرضی درج شده‌اند.</p>
-            <div class="footer-links">
-                <a href="#home">صفحه اصلی</a> | 
-                <a href="#why-pink">چرا صورتی؟</a> | 
-                <a href="#products">محصولات</a> | 
-                <a href="#about">درباره ما</a>
-            </div>
-        </div>
+        <p>تمامی حقوق این سایت متعلق به <strong>گل فروشی مریم بانو</strong> می‌باشد. (طراحی شده به عنوان نمونه)</p>
+        <p>توسعه یافته با عشق و احترام به طبیعت 🌿</p>
     </footer>
 
 </body>
