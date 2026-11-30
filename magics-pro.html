@@ -11,13 +11,17 @@
             margin: 0;
             padding: 0;
             transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
-            font-family: inherit;
+        }
+
+        /* Force Vazirmatn font family on everything */
+        body, input, select, textarea, button, a, span, div, h1, h2, h3, h4, h5, h6, p, label {
+            font-family: Vazirmatn, Vazir, Tahoma, sans-serif !important;
         }
 
         :root {
             /* Dark Theme (Default Premium Purple-Blue) */
-            --bg-primary: #070412;
-            --bg-secondary: #0f0a24;
+            --bg-primary: #0a071b;
+            --bg-secondary: #120e2e;
             --text-primary: #ffffff;
             --text-secondary: #94a3b8;
             --accent-gradient: linear-gradient(135deg, #a855f7 0%, #3b82f6 100%);
@@ -29,16 +33,8 @@
             --shadow: rgba(0, 0, 0, 0.5);
             --badge-bg: rgba(168, 85, 247, 0.15);
             --badge-text: #f472b6;
-            --header-bg: rgba(7, 4, 18, 0.8);
-        }
-
-        /* Font Setup */
-        body {
-            font-family: Vazirmatn, Vazir, Tahoma, sans-serif;
-            background-color: var(--bg-primary);
-            color: var(--text-primary);
-            line-height: 1.7;
-            overflow-x: hidden;
+            --header-bg: rgba(10, 7, 27, 0.8);
+            --step-num-bg: rgba(168, 85, 247, 0.2);
         }
 
         /* Theme Switcher Logic (Pure CSS) */
@@ -62,22 +58,30 @@
             --badge-bg: rgba(124, 58, 237, 0.08);
             --badge-text: #6d28d9;
             --header-bg: rgba(248, 250, 252, 0.85);
+            --step-num-bg: rgba(124, 58, 237, 0.1);
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
+            overflow-x: hidden;
         }
 
         /* Background Decorative Orbs */
         .decor-orb {
             position: absolute;
-            width: 500px;
-            height: 500px;
+            width: 600px;
+            height: 600px;
             border-radius: 50%;
             background: var(--accent-gradient);
-            filter: blur(140px);
-            opacity: 0.18;
+            filter: blur(150px);
+            opacity: 0.15;
             z-index: 0;
             pointer-events: none;
         }
         .orb-1 { top: -150px; right: -100px; }
-        .orb-2 { top: 50%; left: -200px; }
+        .orb-2 { top: 40%; left: -200px; }
         .orb-3 { bottom: -100px; right: 10%; }
 
         /* App Container */
@@ -101,7 +105,7 @@
         .nav-container {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 1.25rem 2rem;
+            padding: 1rem 2rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -112,17 +116,16 @@
             align-items: center;
             gap: 0.75rem;
             font-weight: 900;
-            font-size: 1.6rem;
+            font-size: 1.5rem;
             background: var(--accent-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             text-decoration: none;
-            letter-spacing: -0.5px;
         }
 
         .logo-icon {
-            width: 40px;
-            height: 40px;
+            width: 42px;
+            height: 42px;
             background: var(--accent-gradient);
             border-radius: 12px;
             display: flex;
@@ -133,21 +136,21 @@
         }
         .logo-icon svg {
             fill: #ffffff;
-            width: 22px;
-            height: 22px;
+            width: 24px;
+            height: 24px;
         }
 
         .nav-actions {
             display: flex;
             align-items: center;
-            gap: 1.25rem;
+            gap: 1rem;
         }
 
         /* Theme Toggle Button Style */
         .theme-label {
             cursor: pointer;
-            width: 46px;
-            height: 46px;
+            width: 44px;
+            height: 44px;
             border-radius: 12px;
             background: var(--card-bg);
             border: 1px solid var(--card-border);
@@ -178,7 +181,7 @@
             align-items: center;
             justify-content: center;
             gap: 0.5rem;
-            padding: 0.8rem 1.75rem;
+            padding: 0.75rem 1.5rem;
             border-radius: 12px;
             font-weight: 700;
             font-size: 0.95rem;
@@ -212,7 +215,7 @@
         .hero {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 6rem 2rem;
+            padding: 5rem 2rem;
             display: grid;
             grid-template-columns: 1.2fr 1fr;
             gap: 4rem;
@@ -224,7 +227,7 @@
             .hero {
                 grid-template-columns: 1fr;
                 text-align: center;
-                padding: 4rem 1.5rem;
+                padding: 3rem 1.5rem;
                 gap: 3rem;
             }
         }
@@ -232,7 +235,7 @@
         .hero-content {
             display: flex;
             flex-direction: column;
-            gap: 1.75rem;
+            gap: 1.5rem;
             z-index: 2;
         }
 
@@ -244,8 +247,7 @@
             border-radius: 100px;
             font-size: 0.85rem;
             font-weight: 800;
-            border: 1px solid rgba(168, 85, 247, 0.25);
-            letter-spacing: 0.5px;
+            border: 1px solid rgba(168, 85, 247, 0.2);
         }
         @media (max-width: 968px) {
             .badge {
@@ -254,7 +256,7 @@
         }
 
         .hero-title {
-            font-size: 3.5rem;
+            font-size: 3.2rem;
             font-weight: 900;
             line-height: 1.3;
             letter-spacing: -1px;
@@ -267,12 +269,12 @@
 
         @media (max-width: 640px) {
             .hero-title {
-                font-size: 2.4rem;
+                font-size: 2.2rem;
             }
         }
 
         .hero-desc {
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             color: var(--text-secondary);
             max-width: 580px;
             line-height: 1.8;
@@ -310,10 +312,10 @@
 
         .chat-simulator {
             width: 100%;
-            max-width: 420px;
+            max-width: 380px;
             background: var(--bg-secondary);
             border: 1px solid var(--card-border);
-            border-radius: 28px;
+            border-radius: 32px;
             box-shadow: 0 30px 60px var(--shadow);
             overflow: hidden;
             position: relative;
@@ -321,16 +323,22 @@
 
         .chat-header {
             background: var(--card-bg);
-            padding: 1.25rem;
+            padding: 1rem 1.25rem;
             display: flex;
             align-items: center;
-            gap: 0.75rem;
+            justify-content: space-between;
             border-bottom: 1px solid var(--card-border);
         }
 
+        .chat-user {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
         .chat-avatar {
-            width: 42px;
-            height: 42px;
+            width: 40px;
+            height: 40px;
             border-radius: 50%;
             background: var(--accent-gradient);
             display: flex;
@@ -338,7 +346,7 @@
             justify-content: center;
             color: #fff;
             font-weight: bold;
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             box-shadow: 0 4px 10px var(--accent-glow);
         }
 
@@ -348,14 +356,14 @@
         }
         .chat-user-name {
             font-weight: 800;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
         }
         .chat-user-status {
             font-size: 0.75rem;
             color: #10b981;
             display: flex;
             align-items: center;
-            gap: 0.35rem;
+            gap: 0.3rem;
             font-weight: 600;
         }
         .chat-user-status::before {
@@ -368,19 +376,27 @@
         }
 
         .chat-body {
-            padding: 1.5rem;
+            padding: 1.25rem;
             display: flex;
             flex-direction: column;
-            gap: 1.25rem;
-            font-size: 0.9rem;
+            gap: 1rem;
+            font-size: 0.85rem;
+            min-height: 320px;
+            justify-content: flex-end;
         }
 
         .chat-bubble {
             max-width: 85%;
-            padding: 0.85rem 1.1rem;
+            padding: 0.75rem 1rem;
             border-radius: 18px;
             line-height: 1.6;
             position: relative;
+            animation: floatUp 0.5s ease-out;
+        }
+
+        @keyframes floatUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .bubble-incoming {
@@ -404,14 +420,13 @@
             text-align: center;
             background: rgba(255, 255, 255, 0.2);
             color: #ffffff;
-            padding: 0.6rem;
+            padding: 0.5rem;
             border-radius: 10px;
-            margin-top: 0.75rem;
+            margin-top: 0.5rem;
             text-decoration: none;
             font-weight: 800;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             border: 1px solid rgba(255, 255, 255, 0.3);
-            backdrop-filter: blur(4px);
         }
         .chat-btn-action:hover {
             background: rgba(255, 255, 255, 0.3);
@@ -422,7 +437,7 @@
         .features-section {
             max-width: 1200px;
             margin: 0 auto;
-            padding: 6rem 2rem;
+            padding: 5rem 2rem;
             position: relative;
             z-index: 2;
         }
@@ -430,19 +445,18 @@
         .section-header {
             text-align: center;
             max-width: 700px;
-            margin: 0 auto 5rem auto;
+            margin: 0 auto 4rem auto;
         }
 
         .section-title {
-            font-size: 2.5rem;
+            font-size: 2.2rem;
             font-weight: 900;
-            margin-bottom: 1.25rem;
-            letter-spacing: -0.5px;
+            margin-bottom: 1rem;
         }
 
         .section-desc {
             color: var(--text-secondary);
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             line-height: 1.8;
         }
 
@@ -456,10 +470,10 @@
             background: var(--card-bg);
             border: 1px solid var(--card-border);
             border-radius: 24px;
-            padding: 2.5rem;
+            padding: 2.2rem;
             display: flex;
             flex-direction: column;
-            gap: 1.5rem;
+            gap: 1.25rem;
             position: relative;
             overflow: hidden;
             backdrop-filter: blur(10px);
@@ -473,8 +487,8 @@
         }
 
         .feature-icon-wrapper {
-            width: 60px;
-            height: 60px;
+            width: 56px;
+            height: 56px;
             border-radius: 16px;
             background: var(--accent-gradient);
             display: flex;
@@ -484,26 +498,78 @@
             box-shadow: 0 8px 20px var(--accent-glow);
         }
         .feature-icon-wrapper svg {
-            width: 30px;
-            height: 30px;
+            width: 28px;
+            height: 28px;
             fill: currentColor;
         }
 
         .feature-card-title {
-            font-size: 1.4rem;
+            font-size: 1.3rem;
             font-weight: 800;
         }
 
         .feature-card-desc {
             color: var(--text-secondary);
-            font-size: 1rem;
+            font-size: 0.95rem;
             line-height: 1.8;
+        }
+
+        /* How It Works Section */
+        .how-it-works {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .step-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--step-num-bg);
+            color: var(--accent-solid);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 900;
+            margin: 0 auto 1.5rem auto;
+            border: 1px solid var(--card-border);
+        }
+
+        .step-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+        }
+
+        .step-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.7;
         }
 
         /* CTA Section */
         .cta-section {
             max-width: 1200px;
-            margin: 4rem auto 8rem auto;
+            margin: 4rem auto 6rem auto;
             padding: 0 2rem;
             position: relative;
             z-index: 2;
@@ -512,15 +578,15 @@
         .cta-box {
             background: var(--bg-secondary);
             border: 1px solid var(--card-border);
-            border-radius: 36px;
-            padding: 6rem 3rem;
+            border-radius: 32px;
+            padding: 5rem 2rem;
             text-align: center;
             position: relative;
             overflow: hidden;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 1.75rem;
+            gap: 1.5rem;
             box-shadow: 0 30px 70px var(--shadow);
         }
 
@@ -536,21 +602,20 @@
         }
 
         .cta-title {
-            font-size: 2.8rem;
+            font-size: 2.5rem;
             font-weight: 900;
             z-index: 1;
-            letter-spacing: -0.5px;
         }
 
         @media (max-width: 640px) {
             .cta-title {
-                font-size: 2rem;
+                font-size: 1.8rem;
             }
         }
 
         .cta-desc {
             color: var(--text-secondary);
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             max-width: 650px;
             z-index: 1;
             line-height: 1.8;
@@ -564,7 +629,7 @@
         /* Footer */
         footer {
             border-top: 1px solid var(--card-border);
-            padding: 4rem 2rem;
+            padding: 3rem 2rem;
             background: var(--bg-secondary);
             position: relative;
             z-index: 2;
@@ -589,8 +654,7 @@
 
         .footer-copyright {
             color: var(--text-secondary);
-            font-size: 0.95rem;
-            font-weight: 500;
+            font-size: 0.9rem;
         }
     </style>
 </head>
@@ -652,10 +716,16 @@
                 <!-- Interactive Chat Simulator Mockup -->
                 <div class="chat-simulator">
                     <div class="chat-header">
-                        <div class="chat-avatar">M</div>
-                        <div class="chat-user-info">
-                            <span class="chat-user-name">پشتیبان هوشمند مجیک</span>
-                            <span class="chat-user-status">پاسخگویی فعال</span>
+                        <div class="chat-user">
+                            <div class="chat-avatar">M</div>
+                            <div class="chat-user-info">
+                                <span class="chat-user-name">پشتیبان هوشمند مجیک</span>
+                                <span class="chat-user-status">پاسخگویی فعال</span>
+                            </div>
+                        </div>
+                        <div style="color: var(--text-secondary); display: flex; gap: 8px;">
+                            <svg style="width: 18px; height: 18px; fill: currentColor;" viewBox="0 0 24 24"><path d="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z"/></svg>
+                            <svg style="width: 18px; height: 18px; fill: currentColor;" viewBox="0 0 24 24"><path d="M17,10.5V7A1,1 0 0,0 16,6H4A1,1 0 0,0 3,7V17A1,1 0 0,0 4,18H16A1,1 0 0,0 17,17V13.5L21,17.5V6.5L17,10.5Z"/></svg>
                         </div>
                     </div>
                     <div class="chat-body">
@@ -740,6 +810,43 @@
                     </div>
                     <h3 class="feature-card-title">اتصال به هوش مصنوعی پیشرفته</h3>
                     <p class="feature-card-desc">با ادغام هوش مصنوعی، سیستم فراتر از کلمات کلیدی ساده عمل می‌کند. او لحن برند شما را یاد می‌گیرد و به سوالات پیچیده مشتریان پاسخ‌های کاملاً طبیعی می‌دهد.</p>
+                </div>
+
+                <!-- Card 6: Advanced Analytics -->
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <!-- Analytics Icon -->
+                        <svg viewBox="0 0 24 24">
+                            <path d="M19,3H5C3.89,3 3,3.89 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5C21,3.89 20.1,3 19,3M9,17H7V10H9V17M13,17H11V7H13V17M17,17H15V12H17V17Z" />
+                        </svg>
+                    </div>
+                    <h3 class="feature-card-title">گزارش‌دهی و آنالیز پیشرفته</h3>
+                    <p class="feature-card-desc">تحلیل دقیق رفتار مشتریان، نرخ تبدیل گفتگوها به خرید، کلمات کلیدی پرطرفدار و آمارهای کلیدی پیج را در یک داشبورد زیبا رصد کنید.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="how-it-works">
+            <div class="section-header">
+                <h2 class="section-title">راه‌اندازی در ۳ گام ساده</h2>
+                <p class="section-desc">بدون نیاز به دانش فنی یا برنامه‌نویسی، سیستم هوشمند خود را در کمتر از ۵ دقیقه فعال کنید.</p>
+            </div>
+            <div class="steps-container">
+                <div class="step-card">
+                    <div class="step-number">۱</div>
+                    <h3 class="step-title">اتصال به اینستاگرام</h3>
+                    <p class="step-desc">پیج کاری خود را با چند کلیک ساده و در محیطی کاملاً امن به پنل مجیک متصل کنید.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">۲</div>
+                    <h3 class="step-title">تنظیم سناریو یا هوش مصنوعی</h3>
+                    <p class="step-desc">پاسخ‌های خودکار را بنویسید یا کار را به هوش مصنوعی بسپارید تا خودش پاسخ دهد.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">۳</div>
+                    <h3 class="step-title">شروع اتوماسیون و فروش</h3>
+                    <p class="step-desc">سیستم شروع به کار می‌کند و شما می‌توانید گزارش‌های افزایش فروش خود را مشاهده کنید.</p>
                 </div>
             </div>
         </section>
