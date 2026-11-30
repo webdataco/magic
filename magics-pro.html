@@ -1,683 +1,616 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    
-    <title>مَجیک‌بات | روبات جادویی بنفش</title>
-    <style>
-        /* Base Reset & Theme Variables */
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+  <meta charset="UTF-8">
+  
+  <title>مِجیک‌بات | روبات جادویی بنفش</title>
+  <style>
+    /* CSS Reset & Variables */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        :root {
-            --primary-purple: #8b5cf6;
-            --primary-purple-glow: rgba(139, 92, 246, 0.4);
-            --dark-purple: #4c1d95;
-            --magic-blue: #2563eb;
-            --magic-blue-glow: rgba(37, 99, 235, 0.4);
-            --bg-dark: #090514;
-            --bg-card: #150f2e;
-            --text-light: #f3f4f6;
-            --text-muted: #9ca3af;
-            --transition: all 0.3s ease;
-        }
+    :root {
+      --font-family: Vazirmatn, Vazir, Tahoma, sans-serif;
+      --bg-dark: #0b0813;
+      --bg-card: rgba(255, 255, 255, 0.03);
+      --border-color: rgba(255, 255, 255, 0.08);
+      --purple-primary: #a855f7;
+      --purple-glow: rgba(168, 85, 247, 0.4);
+      --blue-magic: #3b82f6;
+      --blue-glow: rgba(59, 130, 246, 0.4);
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --gold: #fbbf24;
+    }
 
-        body {
-            font-family: Vazirmatn, Vazir, Tahoma, sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-light);
-            line-height: 1.7;
-            overflow-x: hidden;
-            position: relative;
-        }
+    body {
+      font-family: var(--font-family);
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(168, 85, 247, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(59, 130, 246, 0.15) 0%, transparent 40%);
+      background-attachment: fixed;
+    }
 
-        /* Background Magical Glows */
-        body::before, body::after {
-            content: '';
-            position: absolute;
-            width: 300px;
-            height: 300px;
-            border-radius: 50%;
-            filter: blur(120px);
-            z-index: -1;
-            opacity: 0.5;
-        }
-        body::before {
-            top: 10%;
-            right: -50px;
-            background: var(--primary-purple);
-        }
-        body::after {
-            top: 50%;
-            left: -50px;
-            background: var(--magic-blue);
-        }
+    /* Typography */
+    h1, h2, h3 {
+      font-weight: 800;
+      line-height: 1.3;
+    }
 
-        /* Container */
-        .container {
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
+    p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
 
-        /* Header */
-        header {
-            padding: 20px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background-color: rgba(9, 5, 20, 0.8);
-        }
+    /* Layout Container */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
 
-        .header-wrap {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+    /* Header */
+    header {
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--border-color);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(11, 8, 19, 0.8);
+    }
 
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 1.3rem;
-            font-weight: 800;
-            color: #fff;
-            text-decoration: none;
-        }
+    .header-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
 
-        .logo-icon {
-            width: 32px;
-            height: 32px;
-            fill: var(--primary-purple);
-        }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #fff;
+      text-decoration: none;
+    }
 
-        .nav-links {
-            display: flex;
-            gap: 20px;
-            list-style: none;
-        }
+    .logo-dot {
+      width: 12px;
+      height: 12px;
+      background-color: var(--purple-primary);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--purple-glow);
+    }
 
-        .nav-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.95rem;
-            transition: var(--transition);
-            padding: 8px 12px;
-            border-radius: 8px;
-        }
+    .badge {
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid var(--blue-magic);
+      color: #93c5fd;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
 
-        .nav-links a:hover {
-            color: var(--primary-purple);
-            background-color: rgba(139, 92, 246, 0.1);
-        }
+    /* Hero Section */
+    .hero {
+      padding: 4rem 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3rem;
+      text-align: center;
+    }
 
-        /* Hero Section */
-        .hero {
-            padding: 60px 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 40px;
-            text-align: center;
-        }
+    @media (min-width: 768px) {
+      .hero {
+        flex-direction: row;
+        text-align: right;
+        padding: 6rem 0;
+      }
+      .hero-content {
+        flex: 1.2;
+      }
+      .hero-visual {
+        flex: 0.8;
+      }
+    }
 
-        @media (min-width: 768px) {
-            .hero {
-                flex-direction: row;
-                text-align: right;
-                justify-content: space-between;
-                padding: 100px 0;
-            }
-            .hero-content {
-                flex: 1;
-                max-width: 550px;
-            }
-            .hero-visual {
-                flex: 1;
-                display: flex;
-                justify-content: center;
-            }
-        }
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
 
-        .hero-badge {
-            display: inline-block;
-            background: rgba(37, 99, 235, 0.15);
-            border: 1px solid rgba(37, 99, 235, 0.3);
-            color: #60a5fa;
-            padding: 6px 16px;
-            border-radius: 50px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            margin-bottom: 20px;
-        }
+    .hero-tag {
+      align-self: flex-start;
+      background: linear-gradient(90deg, rgba(168, 85, 247, 0.2), rgba(59, 130, 246, 0.2));
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #e9d5ff;
+      margin: 0 auto;
+    }
 
-        .hero-title {
-            font-size: 2.2rem;
-            font-weight: 900;
-            line-height: 1.3;
-            margin-bottom: 20px;
-            background: linear-gradient(135deg, #fff 30%, var(--primary-purple) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+    @media (min-width: 768px) {
+      .hero-tag {
+        margin: 0;
+      }
+    }
 
-        @media (min-width: 768px) {
-            .hero-title {
-                font-size: 3.2rem;
-            }
-        }
+    .hero-title {
+      font-size: 2.5rem;
+      color: #fff;
+      background: linear-gradient(135deg, #fff 40%, #c084fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
 
-        .hero-desc {
-            color: var(--text-muted);
-            font-size: 1.05rem;
-            margin-bottom: 35px;
-            max-width: 500px;
-        }
+    @media (min-width: 768px) {
+      .hero-title {
+        font-size: 3.5rem;
+      }
+    }
 
-        .cta-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-            justify-content: center;
-        }
+    .hero-desc {
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
 
-        @media (min-width: 768px) {
-            .cta-group {
-                justify-content: flex-start;
-            }
-        }
+    @media (min-width: 768px) {
+      .hero-desc {
+        margin: 0;
+      }
+    }
 
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 12px 28px;
-            border-radius: 12px;
-            font-weight: 700;
-            font-size: 1rem;
-            text-decoration: none;
-            transition: var(--transition);
-            cursor: pointer;
-            min-height: 48px;
-        }
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
 
-        .btn-primary {
-            background: linear-gradient(135deg, var(--primary-purple), var(--magic-blue));
-            color: #fff;
-            box-shadow: 0 4px 20px var(--primary-purple-glow);
-        }
+    @media (min-width: 768px) {
+      .cta-group {
+        justify-content: flex-start;
+      }
+    }
 
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 24px rgba(139, 92, 246, 0.6);
-        }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.85rem 2rem;
+      border-radius: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      min-height: 48px;
+    }
 
-        .btn-secondary {
-            background: rgba(255, 255, 255, 0.05);
-            color: #fff;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--purple-primary), var(--blue-magic));
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(168, 85, 247, 0.3);
+      border: none;
+    }
 
-        .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.1);
-            border-color: rgba(255, 255, 255, 0.2);
-        }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(168, 85, 247, 0.5);
+    }
 
-        /* Floating Robot SVG Styles */
-        .robot-container {
-            position: relative;
-            width: 100%;
-            max-width: 380px;
-            aspect-ratio: 1;
-        }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      border: 1px solid var(--border-color);
+    }
 
-        .floating-robot {
-            width: 100%;
-            height: 100%;
-            animation: float 6s ease-in-out infinite;
-            filter: drop-shadow(0 10px 30px rgba(139, 92, 246, 0.2));
-        }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
 
-        @keyframes float {
-            0%, 100% {
-                transform: translateY(0px) rotate(0deg);
-            }
-            50% {
-                transform: translateY(-15px) rotate(1deg);
-            }
-        }
+    /* Robot SVG Container & Animations */
+    .hero-visual {
+      width: 100%;
+      max-width: 380px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
 
-        /* Features Section */
-        .features {
-            padding: 80px 0;
-            background-color: rgba(21, 15, 46, 0.4);
-            border-radius: 32px;
-            margin: 40px 0;
-            border: 1px solid rgba(255, 255, 255, 0.03);
-        }
+    .robot-svg-wrapper {
+      width: 100%;
+      filter: drop-shadow(0 10px 30px rgba(168, 85, 247, 0.2));
+      animation: float 6s ease-in-out infinite;
+    }
 
-        .section-header {
-            text-align: center;
-            margin-bottom: 50px;
-        }
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-15px) rotate(1deg);
+      }
+    }
 
-        .section-title {
-            font-size: 1.8rem;
-            font-weight: 800;
-            margin-bottom: 15px;
-        }
+    /* Features Section */
+    .features {
+      padding: 5rem 0;
+      border-top: 1px solid var(--border-color);
+    }
 
-        .section-desc {
-            color: var(--text-muted);
-            max-width: 600px;
-            margin: 0 auto;
-        }
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 3rem;
+      color: #fff;
+    }
 
-        .features-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 25px;
-        }
+    .section-title span {
+      color: var(--purple-primary);
+    }
 
-        @media (min-width: 768px) {
-            .features-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
 
-        .feature-card {
-            background-color: var(--bg-card);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            padding: 30px;
-            border-radius: 20px;
-            transition: var(--transition);
-            position: relative;
-            overflow: hidden;
-        }
+    @media (min-width: 768px) {
+      .features-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
 
-        .feature-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: linear-gradient(90deg, var(--primary-purple), var(--magic-blue));
-            opacity: 0;
-            transition: var(--transition);
-        }
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 2.5rem 2rem;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
 
-        .feature-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(139, 92, 246, 0.2);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-        }
+    .feature-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(168, 85, 247, 0.3);
+      box-shadow: 0 10px 30px rgba(168, 85, 247, 0.1);
+    }
 
-        .feature-card:hover::before {
-            opacity: 1;
-        }
+    .feature-icon {
+      width: 50px;
+      height: 50px;
+      background: rgba(168, 85, 247, 0.1);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--purple-primary);
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
 
-        .feature-icon {
-            width: 48px;
-            height: 48px;
-            background: rgba(139, 92, 246, 0.1);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 20px;
-            color: var(--primary-purple);
-        }
+    .feature-card h3 {
+      color: #fff;
+      font-size: 1.25rem;
+    }
 
-        .feature-card h3 {
-            font-size: 1.2rem;
-            font-weight: 700;
-            margin-bottom: 12px;
-        }
+    /* Interactive Mockup */
+    .interactive-section {
+      padding: 5rem 0;
+      border-top: 1px solid var(--border-color);
+    }
 
-        .feature-card p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
+    .console-mockup {
+      background: #0d0a1a;
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      max-width: 800px;
+      margin: 0 auto;
+    }
 
-        /* Interactive Magic Tab Section (Pure CSS) */
-        .magic-showcase {
-            padding: 80px 0;
-        }
+    .console-header {
+      background: rgba(255, 255, 255, 0.03);
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
 
-        .tabs-container {
-            max-width: 800px;
-            margin: 0 auto;
-        }
+    .console-dots {
+      display: flex;
+      gap: 6px;
+    }
 
-        .tab-inputs {
-            display: none;
-        }
+    .console-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
 
-        .tab-nav {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 30px;
-            background: rgba(255, 255, 255, 0.03);
-            padding: 6px;
-            border-radius: 14px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
+    .console-dot.red { background-color: #ef4444; }
+    .console-dot.yellow { background-color: #f59e0b; }
+    .console-dot.green { background-color: #10b981; }
 
-        .tab-label {
-            flex: 1;
-            text-align: center;
-            padding: 12px;
-            cursor: pointer;
-            border-radius: 10px;
-            font-weight: 700;
-            transition: var(--transition);
-            color: var(--text-muted);
-            user-select: none;
-            min-height: 44px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+    .console-title {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-family: monospace;
+    }
 
-        .tab-content {
-            display: none;
-            background: var(--bg-card);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            padding: 35px;
-            border-radius: 20px;
-            animation: fadeIn 0.5s ease;
-        }
+    .console-body {
+      padding: 2rem;
+      font-family: monospace;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+    .console-line {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
 
-        /* Pure CSS Tab Switching Logic */
-        #tab1:checked ~ .tab-nav label[for="tab1"],
-        #tab2:checked ~ .tab-nav label[for="tab2"],
-        #tab3:checked ~ .tab-nav label[for="tab3"] {
-            background: var(--primary-purple);
-            color: #fff;
-            box-shadow: 0 4px 15px var(--primary-purple-glow);
-        }
+    .console-prompt {
+      color: var(--purple-primary);
+      font-weight: bold;
+    }
 
-        #tab1:checked ~ .tab-contents #content1,
-        #tab2:checked ~ .tab-contents #content2,
-        #tab3:checked ~ .tab-contents #content3 {
-            display: block;
-        }
+    .console-text {
+      color: #fff;
+    }
 
-        .tab-content h4 {
-            font-size: 1.3rem;
-            margin-bottom: 15px;
-            color: #fff;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+    .console-response {
+      background: rgba(59, 130, 246, 0.05);
+      border-right: 3px solid var(--blue-magic);
+      padding: 1rem;
+      border-radius: 0 8px 8px 0;
+      color: #93c5fd;
+    }
 
-        .tab-content p {
-            color: var(--text-muted);
-        }
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 3rem 0;
+      text-align: center;
+      background: rgba(7, 5, 13, 0.9);
+    }
 
-        /* Footer */
-        footer {
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            padding: 40px 0;
-            text-align: center;
-            background-color: #06030e;
-        }
+    .footer-text {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
 
-        .footer-text {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
 
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            margin-top: 15px;
-            list-style: none;
-        }
+    .footer-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.3s ease;
+    }
 
-        .footer-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.85rem;
-            transition: var(--transition);
-        }
-
-        .footer-links a:hover {
-            color: var(--magic-blue);
-        }
-    </style>
+    .footer-link:hover {
+      color: var(--purple-primary);
+    }
+  </style>
 <meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&amp;display=swap" referrerpolicy="no-referrer"><style id="magics-site-typography">html,body,body *{font-family:Vazirmatn,Vazir,Tahoma,sans-serif!important}*,*::before,*::after{box-sizing:border-box}img,video{max-width:100%;height:auto}</style></head>
 <body>
 
-    <!-- Header -->
-    <header>
-        <div class="container header-wrap">
-            <a href="#" class="logo">
-                <svg class="logo-icon" viewBox="0 0 24 24">
-                    <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4M12,18C8.69,18 6,15.31 6,12C6,10.93 6.28,9.93 6.77,9.07L10.5,15.5L12,13L13.5,15.5L17.23,9.07C17.72,9.93 18,10.93 18,12C18,15.31 15.31,18 12,18Z" />
-                </svg>
-                <span>مَجیک‌بات</span>
-            </a>
-            <nav>
-                <ul class="nav-links">
-                    <li><a href="#features">ویژگی‌ها</a></li>
-                    <li><a href="#showcase">توانایی‌ها</a></li>
-                    <li><a href="#about">درباره ما</a></li>
-                </ul>
-            </nav>
+  <!-- Header -->
+  <header>
+    <div class="container header-wrap">
+      <a href="#" class="logo">
+        <div class="logo-dot"></div>
+        <span>مِجیک‌بات</span>
+      </a>
+      <span class="badge">نسخه آزمایشی جادویی</span>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="container hero">
+    <div class="hero-content">
+      <div class="hero-tag">✨ دستیار هوشمند و جادویی شما</div>
+      <h1 class="hero-title">ملاقات با مِجیک‌بات؛ روبات جادویی بنفش</h1>
+      <p class="hero-desc">
+        یک همراه هوشمند و دوست‌داشتنی با شنل آبی جادویی که کلمه <strong style="color: var(--blue-magic);">Magic</strong> روی آن می‌درخشد. او آماده است تا با قدرت‌های جادویی خود، کارهای روزمره شما را ساده‌تر و جذاب‌تر کند!
+      </p>
+      <div class="cta-group">
+        <a href="#console" class="btn btn-primary">شروع گفتگوی جادویی</a>
+        <a href="#features" class="btn btn-secondary">بررسی ویژگی‌ها</a>
+      </div>
+    </div>
+    
+    <div class="hero-visual">
+      <div class="robot-svg-wrapper">
+        <!-- SVG Purple Robot with Blue Cape ("Magic" written on it) -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+          <defs>
+            <!-- Gradients -->
+            <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#a855f7" stop-opacity="0.4"/>
+              <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="robotGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#c084fc"/>
+              <stop offset="100%" stop-color="#6b21a8"/>
+            </linearGradient>
+            <linearGradient id="capeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#3b82f6"/>
+              <stop offset="100%" stop-color="#1d4ed8"/>
+            </linearGradient>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fbbf24"/>
+              <stop offset="100%" stop-color="#d97706"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Background Glow -->
+          <circle cx="250" cy="250" r="200" fill="url(#glow)" />
+
+          <!-- Sparkles / Stars -->
+          <path d="M 120 100 L 123 110 L 133 113 L 123 116 L 120 126 L 117 116 L 107 113 L 117 110 Z" fill="#fbbf24" opacity="0.8"/>
+          <path d="M 380 150 L 382 157 L 389 159 L 382 161 L 380 168 L 378 161 L 371 159 L 378 157 Z" fill="#fbbf24" opacity="0.8"/>
+          <path d="M 150 350 L 151 354 L 155 355 L 151 356 L 150 360 L 149 356 L 145 355 L 149 354 Z" fill="#fbbf24" opacity="0.6"/>
+
+          <!-- BLUE CAPE (Back layer) -->
+          <!-- Left Cape Wing -->
+          <path d="M 170 220 C 110 220, 70 300, 80 380 C 110 390, 180 350, 190 300 Z" fill="url(#capeGrad)" />
+          <!-- Right Cape Wing (Flowing out to show the word "Magic") -->
+          <path d="M 330 220 C 410 210, 450 320, 430 390 C 370 400, 320 350, 310 300 Z" fill="url(#capeGrad)" />
+
+          <!-- Text "Magic" on the Blue Cape -->
+          <text x="365" y="310" fill="#ffffff" font-family="Vazirmatn, sans-serif" font-weight="900" font-size="24" transform="rotate(15 365 310)" letter-spacing="1">MAGIC</text>
+
+          <!-- ROBOT BODY -->
+          <!-- Legs -->
+          <rect x="210" y="340" width="25" height="50" rx="10" fill="#4c1d95" />
+          <rect x="265" y="340" width="25" height="50" rx="10" fill="#4c1d95" />
+
+          <!-- Torso (Purple) -->
+          <rect x="190" y="220" width="120" height="130" rx="20" fill="url(#robotGrad)" stroke="#4c1d95" stroke-width="4" />
+
+          <!-- Magic Symbol on Chest (Golden Star) -->
+          <path d="M 250 265 L 253 273 L 261 275 L 253 277 L 250 285 L 247 277 L 239 275 L 247 273 Z" fill="url(#goldGrad)" />
+          <circle cx="250" cy="275" r="12" stroke="url(#goldGrad)" stroke-width="2" fill="none" />
+
+          <!-- Arms -->
+          <!-- Left Arm (Holding a magic wand) -->
+          <path d="M 190 240 C 150 240, 140 270, 150 290" stroke="url(#robotGrad)" stroke-width="16" stroke-linecap="round" fill="none" />
+          <!-- Wand -->
+          <path d="M 135 305 L 165 275" stroke="#d97706" stroke-width="6" stroke-linecap="round" />
+          <circle cx="133" cy="307" r="8" fill="#fbbf24" />
+
+          <!-- Right Arm -->
+          <path d="M 310 240 C 340 240, 350 270, 340 290" stroke="url(#robotGrad)" stroke-width="16" stroke-linecap="round" fill="none" />
+
+          <!-- Neck -->
+          <rect x="235" y="195" width="30" height="30" rx="5" fill="#4c1d95" />
+
+          <!-- Head (Purple) -->
+          <rect x="180" y="110" width="140" height="100" rx="30" fill="url(#robotGrad)" stroke="#4c1d95" stroke-width="4" />
+
+          <!-- Antenna -->
+          <line x1="250" y1="110" x2="250" y2="70" stroke="#4c1d95" stroke-width="6" />
+          <circle cx="250" cy="65" r="12" fill="url(#goldGrad)" />
+
+          <!-- Face Screen -->
+          <rect x="200" y="125" width="100" height="60" rx="15" fill="#1e1b4b" />
+
+          <!-- Glowing Eyes (Cyan) -->
+          <ellipse cx="225" cy="155" rx="10" ry="15" fill="#22d3ee" />
+          <ellipse cx="275" cy="155" rx="10" ry="15" fill="#22d3ee" />
+          <circle cx="225" cy="155" r="4" fill="#ffffff" />
+          <circle cx="275" cy="155" r="4" fill="#ffffff" />
+
+          <!-- Cute Blush -->
+          <circle cx="212" cy="175" r="5" fill="#f43f5e" opacity="0.6" />
+          <circle cx="288" cy="175" r="5" fill="#f43f5e" opacity="0.6" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="features">
+    <div class="container">
+      <h2 class="section-title">قدرت‌های جادویی <span>مِجیک‌بات</span></h2>
+      <div class="features-grid">
+        <!-- Feature 1 -->
+        <div class="feature-card">
+          <div class="feature-icon">🪄</div>
+          <h3>اجرای فرامین صوتی جادویی</h3>
+          <p>کافیست خواسته خود را به زبان بیاورید تا مِجیک‌بات با شنل جادویی‌اش آن را در یک چشم به هم زدن انجام دهد.</p>
         </div>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="container hero">
-        <div class="hero-content">
-            <span class="hero-badge">نسل جدید دستیارهای هوشمند</span>
-            <h1 class="hero-title">ملاقات با مَجیک‌بات؛ روبات جادویی شما</h1>
-            <p class="hero-desc">
-                یک همیار هوشمند، قدرتمند و وفادار با بدنه فلزی بنفش درخشان و شنل آبی افسانه‌ای که کلمه جادویی <strong style="color: #60a5fa;">MAGIC</strong> بر روی آن نقش بسته است. او آماده است تا کارهای سخت شما را با یک اشاره جادویی انجام دهد!
-            </p>
-            <div class="cta-group">
-                <a href="#showcase" class="btn btn-primary">احضار روبات جادویی</a>
-                <a href="#features" class="btn btn-secondary">مشاهده ویژگی‌ها</a>
-            </div>
+        <!-- Feature 2 -->
+        <div class="feature-card">
+          <div class="feature-icon">🔮</div>
+          <h3>پیش‌بینی و تحلیل هوشمند</h3>
+          <p>با استفاده از الگوریتم‌های پیشرفته، آینده پروژه‌ها و برنامه‌های شما را تحلیل و بهترین مسیر را پیشنهاد می‌کند.</p>
         </div>
-        
-        <div class="hero-visual">
-            <div class="robot-container">
-                <!-- SVG Purple Robot with Blue Cape and "MAGIC" text -->
-                <svg class="floating-robot" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <!-- Gradients -->
-                        <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#a78bfa" />
-                            <stop offset="50%" stop-color="#7c3aed" />
-                            <stop offset="100%" stop-color="#4c1d95" />
-                        </linearGradient>
-                        <linearGradient id="capeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#3b82f6" />
-                            <stop offset="100%" stop-color="#1d4ed8" />
-                        </linearGradient>
-                        <linearGradient id="eyeGlow" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stop-color="#00ffff" />
-                            <stop offset="100%" stop-color="#0088ff" />
-                        </linearGradient>
-                        <radialGradient id="magicGlow" cx="50%" cy="50%" r="50%">
-                            <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.5" />
-                            <stop offset="100%" stop-color="#a78bfa" stop-opacity="0" />
-                        </radialGradient>
-                    </defs>
-
-                    <!-- Background Magic Glow -->
-                    <circle cx="200" cy="200" r="160" fill="url(#magicGlow)" />
-
-                    <!-- Blue Cape (Behind Robot Body) -->
-                    <!-- Left Cape Wing -->
-                    <path d="M 130 160 C 80 180, 30 280, 40 360 C 100 380, 160 340, 170 300 Z" fill="url(#capeGrad)" opacity="0.95" />
-                    <!-- Right Cape Wing -->
-                    <path d="M 270 160 C 320 180, 370 280, 360 360 C 300 380, 240 340, 230 300 Z" fill="url(#capeGrad)" opacity="0.95" />
-                    <!-- Main Cape Back -->
-                    <path d="M 130 160 L 270 160 L 330 370 C 250 390, 150 390, 70 370 Z" fill="url(#capeGrad)" />
-
-                    <!-- "MAGIC" Text on Cape -->
-                    <path id="textPath" d="M 100 330 Q 200 350 300 330" fill="none" />
-                    <text fill="#ffffff" font-family="Vazirmatn, sans-serif" font-size="28" font-weight="900" letter-spacing="6" text-anchor="middle">
-                        <textPath href="#textPath" startOffset="50%">MAGIC</textPath>
-                    </text>
-
-                    <!-- Magical Sparkles around Cape -->
-                    <path d="M 60 220 L 65 230 L 75 225 L 67 235 L 72 245 L 62 238 L 52 243 L 58 234 L 50 224 L 60 228 Z" fill="#67e8f9" />
-                    <path d="M 330 200 L 333 206 L 340 203 L 335 210 L 338 217 L 331 212 L 324 215 L 328 209 L 322 202 L 329 205 Z" fill="#67e8f9" />
-
-                    <!-- Robot Antenna -->
-                    <rect x="194" y="40" width="12" height="40" rx="6" fill="#7c3aed" />
-                    <circle cx="200" cy="30" r="14" fill="#00ffff" filter="drop-shadow(0 0 8px #00ffff)" />
-
-                    <!-- Robot Ears / Side Bolts -->
-                    <rect x="105" y="110" width="20" height="40" rx="8" fill="#4c1d95" />
-                    <rect x="275" y="110" width="20" height="40" rx="8" fill="#4c1d95" />
-
-                    <!-- Robot Head -->
-                    <rect x="120" y="80" width="160" height="110" rx="35" fill="url(#purpleGrad)" stroke="#a78bfa" stroke-width="4" />
-
-                    <!-- Robot Eyes (Glowing Screen) -->
-                    <rect x="140" y="105" width="120" height="50" rx="15" fill="#0f172a" />
-                    <!-- Left Eye -->
-                    <ellipse cx="175" cy="130" rx="14" ry="14" fill="url(#eyeGlow)" />
-                    <circle cx="175" cy="130" r="5" fill="#ffffff" />
-                    <!-- Right Eye -->
-                    <ellipse cx="225" cy="130" rx="14" ry="14" fill="url(#eyeGlow)" />
-                    <circle cx="225" cy="130" r="5" fill="#ffffff" />
-
-                    <!-- Friendly Mouth -->
-                    <path d="M 180 165 Q 200 175 220 165" stroke="#00ffff" stroke-width="4" fill="none" stroke-linecap="round" />
-
-                    <!-- Robot Neck -->
-                    <rect x="175" y="185" width="50" height="20" rx="5" fill="#4c1d95" />
-
-                    <!-- Robot Body / Torso -->
-                    <rect x="135" y="200" width="130" height="110" rx="25" fill="url(#purpleGrad)" stroke="#a78bfa" stroke-width="4" />
-
-                    <!-- Chest Screen / Power Core -->
-                    <rect x="160" y="220" width="80" height="50" rx="10" fill="#0f172a" stroke="#3b82f6" stroke-width="2" />
-                    <!-- Magic Star Symbol on Chest -->
-                    <path d="M 200 230 L 204 238 L 212 240 L 206 246 L 208 254 L 200 249 L 192 254 L 194 246 L 188 240 L 196 238 Z" fill="#00ffff" />
-
-                    <!-- Robot Shoulders & Arms -->
-                    <!-- Left Arm -->
-                    <circle cx="120" cy="220" r="15" fill="#4c1d95" />
-                    <path d="M 110 230 C 90 250, 80 280, 100 300" stroke="#7c3aed" stroke-width="12" stroke-linecap="round" fill="none" />
-                    <!-- Right Arm -->
-                    <circle cx="280" cy="220" r="15" fill="#4c1d95" />
-                    <path d="M 290 230 C 310 250, 320 280, 300 300" stroke="#7c3aed" stroke-width="12" stroke-linecap="round" fill="none" />
-
-                </svg>
-            </div>
+        <!-- Feature 3 -->
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>سرعت بی‌نهایت</h3>
+          <p>پردازش اطلاعات با سرعت نور به همراه رابط کاربری جادویی و روان برای تجربه کاربری بی‌نظیر.</p>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- Features Section -->
-    <section id="features" class="container features">
-        <div class="section-header">
-            <h2 class="section-title">ویژگی‌های شگفت‌انگیز مَجیک‌بات</h2>
-            <p class="section-desc">ترکیبی بی‌نظیر از تکنولوژی پیشرفته و جادوی باستانی برای ساده‌سازی کارهای روزمره شما.</p>
+  <!-- Interactive Mockup Section -->
+  <section id="console" class="interactive-section">
+    <div class="container">
+      <h2 class="section-title">کنسول ارتباط با <span>مِجیک‌بات</span></h2>
+      <div class="console-mockup">
+        <div class="console-header">
+          <div class="console-dots">
+            <div class="console-dot red"></div>
+            <div class="console-dot yellow"></div>
+            <div class="console-dot green"></div>
+          </div>
+          <div class="console-title">magicbot-terminal v1.0.0</div>
         </div>
-        <div class="features-grid">
-            <!-- Feature 1 -->
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <polygon points="12 2 2 7 12 12 22 7 12 2" />
-                        <polyline points="2 17 12 22 22 17" />
-                        <polyline points="2 12 12 17 22 12" />
-                    </svg>
-                </div>
-                <h3>شنل آبی محافظتی</h3>
-                <p>شنل جادویی مجهز به سپر دفاعی سایبری که اطلاعات شما را در امن‌ترین حالت ممکن نگه می‌دارد.</p>
-            </div>
-            <!-- Feature 2 -->
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-                    </svg>
-                </div>
-                <h3>پردازش جادویی سریع</h3>
-                <p>با قدرت پردازش فوق‌سریع بنفش، کارهای پیچیده محاسباتی را در کسری از ثانیه حل می‌کند.</p>
-            </div>
-            <!-- Feature 3 -->
-            <div class="feature-card">
-                <div class="feature-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-                    </svg>
-                </div>
-                <h3>ارتباط تله‌پاتیک</h3>
-                <p>فقط کافیست به آن فکر کنید! مَجیک‌بات با رابط کاربری بصری خود منظور شما را به سرعت درک می‌کند.</p>
-            </div>
+        <div class="console-body">
+          <div class="console-line">
+            <span class="console-prompt">کاربر:~$</span>
+            <span class="console-text">سلام مِجیک‌بات! امروز چه جادویی برام داری؟</span>
+          </div>
+          <div class="console-response">
+            <strong>مِجیک‌بات:</strong> سلام دوست من! ✨ من آماده‌ام. شنل آبی جادویی من امروز پر از انرژی مثبته! می‌تونم برات کدنویسی کنم، متن‌های خلاقانه بنویسم یا فقط با هم گپ بزنیم. چه کمکی از دستم برمیاد؟
+          </div>
+          <div class="console-line">
+            <span class="console-prompt">کاربر:~$</span>
+            <span class="console-text">برام یک فرمول موفقیت جادویی بنویس.</span>
+          </div>
+          <div class="console-response">
+            <strong>مِجیک‌بات:</strong> فرمول جادویی موفقیت شما: <br>
+            <code>موفقیت = (تلاش مستمر × یادگیری مداوم) + یک فنجان چای داغ ☕</code>
+          </div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- Interactive Showcase (Pure CSS Tabs) -->
-    <section id="showcase" class="container magic-showcase">
-        <div class="section-header">
-            <h2 class="section-title">قدرت جادویی را امتحان کنید</h2>
-            <p class="section-desc">یکی از حالت‌های جادویی روبات را انتخاب کنید تا نحوه عملکرد آن را ببینید.</p>
-        </div>
-
-        <div class="tabs-container">
-            <input type="radio" id="tab1" name="magic-tabs" class="tab-inputs" checked>
-            <input type="radio" id="tab2" name="magic-tabs" class="tab-inputs">
-            <input type="radio" id="tab3" name="magic-tabs" class="tab-inputs">
-
-            <div class="tab-nav">
-                <label for="tab1" class="tab-label">طلسم کدنویسی</label>
-                <label for="tab2" class="tab-label">شنل نامرئی‌ساز</label>
-                <label for="tab3" class="tab-label">انرژی بی‌نهایت</label>
-            </div>
-
-            <div class="tab-contents">
-                <div id="content1" class="tab-content">
-                    <h4>🔮 جادوی تولید کد تمیز</h4>
-                    <p>مَجیک‌بات با استفاده از هسته پردازشی بنفش خود، کدهای برنامه‌نویسی شما را بهینه‌سازی کرده و باگ‌ها را مانند یک جادوگر واقعی ناپدید می‌کند. هیچ خطایی از چشمان درخشان او پنهان نمی‌ماند!</p>
-                </div>
-                <div id="content2" class="tab-content">
-                    <h4>🛡️ فعال‌سازی سپر شنل آبی</h4>
-                    <p>با فعال شدن این حالت، شنل آبی روبات که کلمه "MAGIC" روی آن می‌درخشد، به دور داده‌های شما پیچیده شده و یک لایه رمزنگاری غیرقابل نفوذ ایجاد می‌کند که حتی قوی‌ترین هکرها هم توان عبور از آن را ندارند.</p>
-                </div>
-                <div id="content3" class="tab-content">
-                    <h4>⚡ منبع تغذیه کریستالی</h4>
-                    <p>مَجیک‌بات نیازی به شارژ مداوم ندارد. قلب تپنده او از یک کریستال جادویی بنفش تغذیه می‌کند که انرژی بی‌پایان برای انجام سنگین‌ترین پروژه‌ها را به صورت ۲۴ ساعته فراهم می‌آورد.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <p class="footer-text">© ۱۴۰۲ مَجیک‌بات. تمامی حقوق برای این روبات جادویی محفوظ است.</p>
-            <ul class="footer-links">
-                <li><a href="#">قوانین جادوگری</a></li>
-                <li><a href="#">حریم خصوصی دیجیتال</a></li>
-                <li><a href="#">پشتیبانی تله‌پاتیک</a></li>
-            </ul>
-        </div>
-    </footer>
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p class="footer-text">تمامی حقوق برای مِجیک‌بات محفوظ است © ۱۴۰۲</p>
+      <div class="footer-links">
+        <a href="#" class="footer-link">درباره ما</a>
+        <a href="#" class="footer-link">قوانین جادوگری</a>
+        <a href="#" class="footer-link">تماس با روبات</a>
+      </div>
+    </div>
+  </footer>
 
 </body>
 </html>
