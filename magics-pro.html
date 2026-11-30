@@ -3,24 +3,22 @@
 <head>
     <meta charset="UTF-8">
     
-    <title>گل فروشی مریم بانو | طراوت و زیبایی در هر شاخه</title>
+    <title>آکادمی خلاقیت کودکان کیدز لند | دنیای رنگی آموزش</title>
     <style>
-        /* CSS Variables for Theme Consistency */
+        /* CSS Variables & Reset */
         :root {
-            --primary-green: #1b4332;
-            --medium-green: #2d6a4f;
-            --light-green: #d8f3dc;
-            --accent-yellow: #ffca3a;
-            --dark-yellow: #e0a900;
-            --bg-cream: #faf9f5;
-            --text-dark: #1a291b;
-            --text-light: #526e55;
-            --white: #ffffff;
-            --shadow: 0 8px 30px rgba(27, 67, 50, 0.08);
-            --transition: all 0.3s ease;
+            --primary: #FF6F91;
+            --primary-hover: #ff527b;
+            --secondary: #4D96FF;
+            --accent: #FFD93D;
+            --success: #6BCB77;
+            --dark: #2C3E50;
+            --light: #FFF9F3;
+            --white: #FFFFFF;
+            --card-shadow: 0 10px 30px rgba(255, 111, 145, 0.1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        /* Reset & Base Styles */
         * {
             box-sizing: border-box;
             margin: 0;
@@ -29,52 +27,70 @@
 
         body {
             font-family: Vazirmatn, Vazir, Tahoma, sans-serif;
-            background-color: var(--bg-cream);
-            color: var(--text-dark);
+            background-color: var(--light);
+            color: var(--dark);
             line-height: 1.8;
             overflow-x: hidden;
         }
 
-        /* Container */
+        /* Typography Helpers */
+        h1, h2, h3, h4 {
+            font-weight: 800;
+            color: var(--dark);
+            line-height: 1.4;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        /* Layout Container */
         .container {
             width: 100%;
             max-width: 1200px;
             margin: 0 auto;
-            padding: 0 20px;
+            padding: 0 24px;
         }
 
         /* Header & Navigation */
-        header {
-            background-color: rgba(255, 255, 255, 0.95);
+        .header {
+            background-color: rgba(255, 249, 243, 0.9);
             backdrop-filter: blur(10px);
             position: sticky;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.04);
-            border-bottom: 3px solid var(--accent-yellow);
+            border-bottom: 3px dashed rgba(255, 111, 145, 0.2);
+            padding: 15px 0;
         }
 
         .nav-container {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 15px 20px;
         }
 
         .logo {
             display: flex;
             align-items: center;
             gap: 10px;
-            text-decoration: none;
-            color: var(--primary-green);
-            font-weight: 900;
             font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--primary);
         }
 
-        .logo svg {
-            fill: var(--accent-yellow);
-            width: 35px;
-            height: 35px;
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--accent);
+            border-radius: 50% 20% 50% 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 10px rgba(255, 217, 61, 0.4);
+            animation: float 3s ease-in-out infinite;
         }
 
         .nav-menu {
@@ -84,59 +100,40 @@
         }
 
         .nav-link {
-            text-decoration: none;
-            color: var(--text-dark);
-            font-weight: 600;
-            transition: var(--transition);
-            font-size: 0.95rem;
-            padding: 8px 12px;
-            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            padding: 8px 16px;
+            border-radius: 20px;
+            color: var(--dark);
         }
 
-        .nav-link:hover, .nav-link.active {
-            color: var(--primary-green);
-            background-color: var(--light-green);
+        .nav-link:hover {
+            background-color: rgba(255, 111, 145, 0.1);
+            color: var(--primary);
         }
 
-        .cta-btn {
-            background-color: var(--accent-yellow);
-            color: var(--primary-green);
-            text-decoration: none;
-            padding: 10px 20px;
+        .nav-btn {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 10px 24px;
             border-radius: 50px;
             font-weight: 700;
-            transition: var(--transition);
-            box-shadow: 0 4px 15px rgba(255, 202, 58, 0.3);
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
+            box-shadow: 0 4px 15px rgba(255, 111, 145, 0.3);
             border: 2px solid transparent;
-            font-size: 0.9rem;
         }
 
-        .cta-btn:hover {
-            background-color: var(--primary-green);
-            color: var(--accent-yellow);
-            box-shadow: 0 4px 15px rgba(27, 67, 50, 0.3);
+        .nav-btn:hover {
+            background-color: var(--white);
+            color: var(--primary);
+            border-color: var(--primary);
+            transform: translateY(-2px);
         }
 
         /* Hero Section */
         .hero {
-            padding: 80px 0 60px 0;
-            background: linear-gradient(135deg, #e9f5ec 0%, #fef9e7 100%);
+            padding: 80px 0 120px;
             position: relative;
             overflow: hidden;
-        }
-
-        .hero::before {
-            content: "";
-            position: absolute;
-            top: -10%;
-            left: -10%;
-            width: 40%;
-            height: 60%;
-            background: radial-gradient(circle, rgba(255,202,58,0.15) 0%, transparent 70%);
-            border-radius: 50%;
         }
 
         .hero-grid {
@@ -146,554 +143,524 @@
             align-items: center;
         }
 
-        .hero-content h1 {
-            font-size: 3rem;
-            color: var(--primary-green);
-            line-height: 1.3;
-            margin-bottom: 20px;
-            font-weight: 900;
+        .hero-content {
+            position: relative;
+            z-index: 2;
         }
 
-        .hero-content h1 span {
-            color: var(--dark-yellow);
+        .badge {
+            display: inline-block;
+            background-color: rgba(77, 150, 255, 0.15);
+            color: var(--secondary);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            border: 1px dashed var(--secondary);
+        }
+
+        .hero-title {
+            font-size: 3.2rem;
+            font-weight: 900;
+            margin-bottom: 24px;
+            color: var(--dark);
+            line-height: 1.3;
+        }
+
+        .hero-title span {
+            color: var(--primary);
             position: relative;
             display: inline-block;
         }
 
-        .hero-content h1 span::after {
-            content: "";
+        .hero-title span::after {
+            content: '';
             position: absolute;
             bottom: 5px;
             left: 0;
             width: 100%;
-            height: 8px;
-            background-color: rgba(255, 202, 58, 0.3);
+            height: 12px;
+            background: rgba(255, 217, 61, 0.5);
             z-index: -1;
+            border-radius: 10px;
         }
 
-        .hero-content p {
-            font-size: 1.1rem;
-            color: var(--text-light);
-            margin-bottom: 35px;
+        .hero-desc {
+            font-size: 1.2rem;
+            color: #5a6b7c;
+            margin-bottom: 40px;
             max-width: 600px;
-            text-align: justify;
         }
 
-        .hero-buttons {
+        .hero-actions {
             display: flex;
-            gap: 15px;
+            gap: 16px;
             flex-wrap: wrap;
         }
 
-        .btn-secondary {
-            background-color: transparent;
-            color: var(--primary-green);
-            border: 2px solid var(--primary-green);
-            text-decoration: none;
-            padding: 10px 24px;
-            border-radius: 50px;
-            font-weight: 700;
-            transition: var(--transition);
+        .btn {
             display: inline-flex;
             align-items: center;
-            font-size: 0.9rem;
+            justify-content: center;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            min-height: 48px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+            box-shadow: 0 8px 25px rgba(255, 111, 145, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            background-color: var(--white);
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
         }
 
         .btn-secondary:hover {
-            background-color: var(--primary-green);
-            color: var(--white);
+            background-color: rgba(77, 150, 255, 0.05);
+            transform: translateY(-3px);
         }
 
+        /* Hero Illustration (CSS Shapes) */
         .hero-visual {
             position: relative;
             display: flex;
             justify-content: center;
             align-items: center;
+            height: 400px;
         }
 
-        .hero-circle {
-            width: 320px;
-            height: 320px;
-            background: linear-gradient(45deg, var(--primary-green), var(--medium-green));
-            border-radius: 50%;
-            position: relative;
+        .blob-bg {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: linear-gradient(135deg, #FFD93D 0%, #FF6F91 100%);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            animation: morph 8s ease-in-out infinite alternate;
+            z-index: 1;
+        }
+
+        .hero-card {
+            position: absolute;
+            background: var(--white);
+            padding: 20px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            z-index: 2;
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
-            box-shadow: 0 20px 40px rgba(27, 67, 50, 0.2);
-            border: 8px solid var(--accent-yellow);
+            gap: 12px;
+            width: 220px;
+            border: 3px solid var(--light);
         }
 
-        .hero-circle svg {
-            width: 180px;
-            height: 180px;
-            fill: var(--accent-yellow);
-            animation: float 6s ease-in-out infinite;
+        .hc-1 {
+            top: 10%;
+            right: 5%;
+            transform: rotate(-5deg);
+            animation: float 4s ease-in-out infinite;
         }
 
-        @keyframes float {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-15px) rotate(5deg); }
+        .hc-2 {
+            bottom: 10%;
+            left: 5%;
+            transform: rotate(5deg);
+            animation: float 5s ease-in-out infinite 1s;
+        }
+
+        .hc-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
         }
 
         /* Features Section */
         .features {
-            padding: 60px 0;
+            padding: 100px 0;
             background-color: var(--white);
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 50px;
             position: relative;
         }
 
-        .section-title h2 {
-            font-size: 2.2rem;
-            color: var(--primary-green);
-            font-weight: 800;
-            margin-bottom: 10px;
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px;
         }
 
-        .section-title p {
-            color: var(--text-light);
-            font-size: 1rem;
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+            position: relative;
+            display: inline-block;
         }
 
         .section-title::after {
-            content: "";
-            display: block;
-            width: 60px;
-            height: 4px;
-            background-color: var(--accent-yellow);
-            margin: 15px auto 0 auto;
-            border-radius: 2px;
+            content: '✿';
+            color: var(--accent);
+            font-size: 1.5rem;
+            position: absolute;
+            top: -15px;
+            left: -25px;
+        }
+
+        .section-desc {
+            color: #6c7a89;
+            font-size: 1.1rem;
         }
 
         .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
-        }
-
-        .feature-card {
-            background-color: var(--bg-cream);
-            padding: 30px 20px;
-            border-radius: 20px;
-            text-align: center;
-            transition: var(--transition);
-            border: 1px solid rgba(45, 106, 79, 0.1);
-        }
-
-        .feature-card:hover {
-            transform: translateY(-10px);
-            box-shadow: var(--shadow);
-            border-color: var(--accent-yellow);
-        }
-
-        .feature-icon {
-            width: 70px;
-            height: 70px;
-            background-color: var(--white);
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin: 0 auto 20px auto;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.02);
-            border: 2px solid var(--accent-yellow);
-        }
-
-        .feature-icon svg {
-            width: 35px;
-            height: 35px;
-            fill: var(--primary-green);
-        }
-
-        .feature-card h3 {
-            font-size: 1.25rem;
-            color: var(--primary-green);
-            margin-bottom: 12px;
-            font-weight: 700;
-        }
-
-        .feature-card p {
-            color: var(--text-light);
-            font-size: 0.9rem;
-            line-height: 1.6;
-        }
-
-        /* Products Section */
-        .products {
-            padding: 80px 0;
-            background-color: var(--bg-cream);
-        }
-
-        .products-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 30px;
         }
 
-        .product-card {
-            background-color: var(--white);
-            border-radius: 24px;
-            overflow: hidden;
-            box-shadow: var(--shadow);
+        .feature-card {
+            background-color: var(--light);
+            padding: 40px 30px;
+            border-radius: 32px;
+            text-align: center;
             transition: var(--transition);
-            border: 1px solid rgba(0,0,0,0.03);
-            display: flex;
-            flex-direction: column;
+            border: 2px solid transparent;
             position: relative;
+            overflow: hidden;
         }
 
-        .product-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 15px 35px rgba(27, 67, 50, 0.12);
-        }
-
-        .product-badge {
+        .feature-card::before {
+            content: '';
             position: absolute;
-            top: 15px;
-            right: 15px;
-            background-color: var(--accent-yellow);
-            color: var(--primary-green);
-            padding: 4px 12px;
-            border-radius: 50px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            z-index: 10;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: var(--primary);
         }
 
-        .product-image-placeholder {
-            height: 240px;
-            background: linear-gradient(135deg, var(--light-green) 0%, #fef9e7 100%);
+        .feature-card:nth-child(2)::before { background: var(--secondary); }
+        .feature-card:nth-child(3)::before { background: var(--accent); }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--card-shadow);
+            border-color: rgba(255, 111, 145, 0.15);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 24px;
             display: flex;
-            justify-content: center;
             align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            background-color: var(--white);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+
+        .feature-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 14px;
+        }
+
+        /* Courses Section */
+        .courses {
+            padding: 100px 0;
+            background: radial-gradient(circle at top left, rgba(255,217,61,0.1), transparent 40%),
+                        radial-gradient(circle at bottom right, rgba(77,150,255,0.1), transparent 40%);
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .course-card {
+            background-color: var(--white);
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            border: 3px solid transparent;
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+        }
+
+        .course-banner {
+            height: 200px;
             position: relative;
-        }
-
-        .product-image-placeholder svg {
-            width: 90px;
-            height: 90px;
-            fill: var(--medium-green);
-            opacity: 0.8;
-        }
-
-        .product-info {
-            padding: 25px;
             display: flex;
-            flex-direction: column;
-            flex-grow: 1;
+            align-items: center;
+            justify-content: center;
+            font-size: 4.5rem;
+            color: var(--white);
+            overflow: hidden;
         }
 
-        .product-title {
-            font-size: 1.2rem;
-            color: var(--primary-green);
-            margin-bottom: 10px;
+        .cb-1 { background: linear-gradient(135deg, #FF6F91, #FF96AD); }
+        .cb-2 { background: linear-gradient(135deg, #4D96FF, #6BCB77); }
+        .cb-3 { background: linear-gradient(135deg, #FFD93D, #FF9F43); }
+
+        .course-tag {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: rgba(255,255,255,0.9);
+            color: var(--dark);
+            padding: 4px 14px;
+            border-radius: 20px;
             font-weight: 800;
-        }
-
-        .product-desc {
-            color: var(--text-light);
             font-size: 0.85rem;
-            margin-bottom: 20px;
-            line-height: 1.6;
-            flex-grow: 1;
         }
 
-        .product-footer {
+        .course-body {
+            padding: 30px;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #8898a6;
+        }
+
+        .course-title {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+
+        .course-desc {
+            color: #6c7a89;
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+        }
+
+        .course-footer {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-top: 1px solid #f0f0f0;
-            padding-top: 15px;
+            padding-top: 20px;
+            border-top: 2px dashed var(--light);
         }
 
-        .product-price {
-            font-weight: 800;
-            color: var(--primary-green);
-            font-size: 1.1rem;
+        .course-price {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: var(--primary);
         }
 
-        .product-price span {
-            font-size: 0.8rem;
-            color: var(--text-light);
-            font-weight: normal;
-            margin-right: 4px;
-        }
-
-        .order-btn {
-            background-color: var(--primary-green);
+        .course-btn {
+            background-color: var(--secondary);
             color: var(--white);
-            border: none;
-            padding: 8px 16px;
-            border-radius: 12px;
+            padding: 8px 20px;
+            border-radius: 20px;
             font-weight: 700;
-            cursor: pointer;
-            transition: var(--transition);
-            font-size: 0.85rem;
-            text-decoration: none;
+            font-size: 0.9rem;
         }
 
-        .order-btn:hover {
-            background-color: var(--accent-yellow);
-            color: var(--primary-green);
+        .course-btn:hover {
+            background-color: #3b82eb;
+            transform: scale(1.05);
         }
 
-        /* About Us Section */
-        .about {
-            padding: 80px 0;
-            background-color: var(--white);
-        }
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 0.9fr 1.1fr;
-            gap: 50px;
-            align-items: center;
-        }
-
-        .about-visual {
+        /* Stats Section */
+        .stats {
+            background-color: var(--dark);
+            color: var(--white);
+            padding: 60px 0;
             position: relative;
-        }
-
-        .about-box {
-            background: linear-gradient(135deg, var(--accent-yellow) 0%, #ffd000 100%);
-            border-radius: 30px;
-            padding: 40px;
-            color: var(--primary-green);
-            box-shadow: var(--shadow);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .about-box::after {
-            content: "";
-            position: absolute;
-            bottom: -20px;
-            right: -20px;
-            width: 150px;
-            height: 150px;
-            background-color: rgba(27, 67, 50, 0.05);
-            border-radius: 50%;
-        }
-
-        .about-box h3 {
-            font-size: 1.8rem;
-            font-weight: 800;
-            margin-bottom: 15px;
-        }
-
-        .about-box p {
-            font-size: 1rem;
-            line-height: 1.8;
-            font-weight: 600;
-        }
-
-        .about-content h2 {
-            font-size: 2.2rem;
-            color: var(--primary-green);
-            font-weight: 800;
-            margin-bottom: 20px;
-        }
-
-        .about-content p {
-            color: var(--text-light);
-            font-size: 1rem;
-            margin-bottom: 20px;
-            text-align: justify;
+            border-radius: 40px;
+            margin: 40px 24px;
         }
 
         .stats-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 15px;
-            margin-top: 30px;
-        }
-
-        .stat-item {
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
             text-align: center;
-            padding: 15px;
-            background-color: var(--bg-cream);
-            border-radius: 15px;
-            border-bottom: 3px solid var(--accent-yellow);
         }
 
-        .stat-number {
-            font-size: 1.6rem;
+        .stat-item h3 {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 8px;
             font-weight: 900;
-            color: var(--primary-green);
-            display: block;
         }
 
-        .stat-label {
-            font-size: 0.8rem;
-            color: var(--text-light);
+        .stat-item p {
+            font-size: 1.1rem;
+            font-weight: 700;
+            opacity: 0.9;
         }
 
-        /* Contact Section */
-        .contact {
-            padding: 80px 0;
-            background-color: var(--bg-cream);
-        }
-
-        .contact-card {
+        /* Testimonials Section */
+        .testimonials {
+            padding: 100px 0;
             background-color: var(--white);
-            border-radius: 30px;
-            box-shadow: var(--shadow);
-            overflow: hidden;
+        }
+
+        .testimonial-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
         }
 
-        .contact-info-panel {
-            background-color: var(--primary-green);
-            color: var(--white);
-            padding: 50px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+        .testimonial-card {
+            background-color: var(--light);
+            padding: 35px;
+            border-radius: 32px;
+            position: relative;
+            border: 2px solid rgba(255, 111, 145, 0.05);
         }
 
-        .contact-info-panel h3 {
-            font-size: 1.8rem;
-            font-weight: 800;
-            margin-bottom: 15px;
-            color: var(--accent-yellow);
+        .testimonial-card::after {
+            content: "”";
+            position: absolute;
+            top: 10px;
+            left: 30px;
+            font-size: 5rem;
+            color: rgba(255, 111, 145, 0.15);
+            font-family: serif;
+            line-height: 1;
         }
 
-        .contact-info-panel p {
-            color: var(--light-green);
-            margin-bottom: 40px;
-        }
-
-        .contact-details {
-            display: flex;
-            flex-direction: column;
-            gap: 25px;
-        }
-
-        .contact-item {
+        .parent-info {
             display: flex;
             align-items: center;
             gap: 15px;
+            margin-top: 25px;
         }
 
-        .contact-icon {
-            width: 45px;
-            height: 45px;
-            background-color: rgba(255, 255, 255, 0.1);
+        .parent-avatar {
+            width: 50px;
+            height: 50px;
             border-radius: 50%;
+            background-color: var(--accent);
             display: flex;
-            justify-content: center;
             align-items: center;
-            border: 1px solid rgba(255, 202, 58, 0.3);
-        }
-
-        .contact-icon svg {
-            width: 20px;
-            height: 20px;
-            fill: var(--accent-yellow);
-        }
-
-        .contact-text h4 {
-            font-size: 0.9rem;
-            color: var(--accent-yellow);
-            font-weight: 600;
-        }
-
-        .contact-text p {
-            font-size: 0.95rem;
-            color: var(--white);
-            margin: 0;
-        }
-
-        .contact-map-panel {
-            padding: 50px;
-            display: flex;
-            flex-direction: column;
             justify-content: center;
+            font-size: 1.5rem;
         }
 
-        .contact-map-panel h3 {
-            font-size: 1.5rem;
-            color: var(--primary-green);
+        .parent-name {
             font-weight: 800;
+            font-size: 1rem;
+        }
+
+        .parent-role {
+            font-size: 0.85rem;
+            color: #8898a6;
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, #FF6F91, #FFD93D);
+            padding: 80px 40px;
+            border-radius: 40px;
+            color: var(--white);
+            box-shadow: 0 20px 50px rgba(255, 111, 145, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-box h2 {
+            font-size: 2.8rem;
+            color: var(--white);
             margin-bottom: 20px;
         }
 
-        .working-hours {
-            background-color: var(--bg-cream);
-            padding: 20px;
-            border-radius: 15px;
-            border-right: 4px solid var(--accent-yellow);
+        .cta-box p {
+            font-size: 1.25rem;
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.95;
         }
 
-        .working-hours ul {
-            list-style: none;
+        .cta-btn {
+            background-color: var(--white);
+            color: var(--primary);
+            font-weight: 900;
+            font-size: 1.2rem;
+            padding: 16px 45px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
         }
 
-        .working-hours li {
-            display: flex;
-            justify-content: space-between;
-            padding: 8px 0;
-            font-size: 0.9rem;
-            border-bottom: 1px dashed rgba(0,0,0,0.05);
-        }
-
-        .working-hours li:last-child {
-            border-bottom: none;
+        .cta-btn:hover {
+            transform: scale(1.05);
+            background-color: var(--light);
         }
 
         /* Footer */
-        footer {
-            background-color: #112a1f;
-            color: var(--white);
-            padding: 60px 0 30px 0;
-            border-top: 5px solid var(--accent-yellow);
+        .footer {
+            background-color: #1E272E;
+            color: #AEB8C4;
+            padding: 80px 0 30px;
+            font-size: 0.95rem;
         }
 
         .footer-grid {
             display: grid;
             grid-template-columns: 1.5fr 1fr 1fr;
-            gap: 40px;
-            margin-bottom: 40px;
+            gap: 50px;
+            margin-bottom: 60px;
         }
 
         .footer-brand h3 {
-            font-size: 1.6rem;
-            color: var(--accent-yellow);
-            font-weight: 800;
-            margin-bottom: 15px;
-        }
-
-        .footer-brand p {
-            color: #a3b899;
-            font-size: 0.9rem;
-            line-height: 1.8;
+            color: var(--white);
+            font-size: 1.8rem;
             margin-bottom: 20px;
-            text-align: justify;
         }
 
         .footer-links h4 {
-            font-size: 1.1rem;
             color: var(--white);
+            font-size: 1.2rem;
             margin-bottom: 20px;
-            font-weight: 700;
             position: relative;
-            padding-bottom: 8px;
+            padding-bottom: 10px;
         }
 
         .footer-links h4::after {
-            content: "";
+            content: '';
             position: absolute;
             bottom: 0;
             right: 0;
-            width: 30px;
-            height: 2px;
-            background-color: var(--accent-yellow);
+            width: 40px;
+            height: 3px;
+            background-color: var(--primary);
+            border-radius: 2px;
         }
 
         .footer-links ul {
@@ -703,56 +670,27 @@
             gap: 12px;
         }
 
-        .footer-links a {
-            color: #a3b899;
-            text-decoration: none;
-            font-size: 0.9rem;
-            transition: var(--transition);
-        }
-
         .footer-links a:hover {
-            color: var(--accent-yellow);
+            color: var(--primary);
             padding-right: 5px;
         }
 
-        .social-links {
-            display: flex;
-            gap: 12px;
-        }
-
-        .social-btn {
-            width: 40px;
-            height: 40px;
-            background-color: rgba(255, 255, 255, 0.05);
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transition: var(--transition);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .social-btn:hover {
-            background-color: var(--accent-yellow);
-        }
-
-        .social-btn:hover svg {
-            fill: var(--primary-green);
-        }
-
-        .social-btn svg {
-            width: 18px;
-            height: 18px;
-            fill: var(--white);
-            transition: var(--transition);
-        }
-
-        .copyright {
-            text-align: center;
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
             padding-top: 30px;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            font-size: 0.8rem;
-            color: #a3b899;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+            50% { transform: translateY(-12px) rotate(var(--r, 0deg)); }
+        }
+
+        @keyframes morph {
+            0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+            100% { border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%; }
         }
 
         /* Responsive Design */
@@ -760,88 +698,59 @@
             .hero-grid {
                 grid-template-columns: 1fr;
                 text-align: center;
-                gap: 30px;
             }
-
-            .hero-content h1 {
-                font-size: 2.4rem;
+            .hero-content {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
             }
-
-            .hero-content p {
-                margin: 0 auto 30px auto;
-            }
-
-            .hero-buttons {
+            .hero-actions {
                 justify-content: center;
             }
-
-            .about-grid {
-                grid-template-columns: 1fr;
-                gap: 40px;
+            .hero-visual {
+                margin-top: 40px;
             }
-
-            .contact-card {
-                grid-template-columns: 1fr;
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
             }
-
-            .contact-info-panel {
-                padding: 40px 30px;
-            }
-
-            .contact-map-panel {
-                padding: 40px 30px;
+            .footer-brand {
+                grid-column: span 2;
             }
         }
 
         @media (max-width: 768px) {
             .nav-menu {
-                display: none; /* Simple mobile fallback: focus on logo and CTA */
+                display: none; /* Simple mobile fallback: hide menu links, keep CTA */
             }
-
-            .nav-container {
-                padding: 10px 15px;
+            .hero-title {
+                font-size: 2.3rem;
             }
-
-            .logo {
-                font-size: 1.25rem;
+            .section-title {
+                font-size: 2rem;
             }
-
-            .cta-btn {
-                padding: 8px 16px;
-                font-size: 0.8rem;
-            }
-
-            .hero {
-                padding: 50px 0 40px 0;
-            }
-
-            .hero-circle {
-                width: 240px;
-                height: 240px;
-            }
-
-            .hero-circle svg {
-                width: 130px;
-                height: 130px;
-            }
-
-            .section-title h2 {
-                font-size: 1.8rem;
-            }
-
             .footer-grid {
                 grid-template-columns: 1fr;
-                gap: 30px;
+            }
+            .footer-brand {
+                grid-column: span 1;
+            }
+            .cta-box {
+                padding: 60px 20px;
+            }
+            .cta-box h2 {
+                font-size: 2rem;
             }
         }
 
         @media (max-width: 480px) {
-            .hero-content h1 {
-                font-size: 2rem;
+            .hero-visual {
+                display: none; /* Hide complex CSS visual on very small screens for performance */
             }
-
-            .stats-grid {
-                grid-template-columns: 1fr;
+            .hero {
+                padding: 40px 0 60px;
+            }
+            .stats {
+                margin: 20px 10px;
             }
         }
     </style>
@@ -849,26 +758,19 @@
 <body>
 
     <!-- Header -->
-    <header>
+    <header class="header">
         <div class="container nav-container">
             <a href="#" class="logo">
-                <svg viewBox="0 0 24 24">
-                    <path d="M12,2C11.38,2 10.74,2.15 10.14,2.45C9.07,3 8.3,4.04 8.08,5.23C7.83,5.1 7.55,5.03 7.25,5.03C5.43,5.03 3.96,6.5 3.96,8.32C3.96,9.58 4.67,10.68 5.72,11.23C5.27,11.83 5,12.58 5,13.39C5,15.21 6.47,16.68 8.29,16.68C8.75,16.68 9.19,16.58 9.59,16.41C10.14,17.38 11.13,18 12.25,18C12.78,18 13.29,17.86 13.74,17.62C14.3,18.46 15.25,19 16.34,19C18.16,19 19.63,17.53 19.63,15.71C19.63,14.65 19.13,13.71 18.36,13.1C18.77,12.5 19,11.78 19,11C19,9.18 17.53,7.71 15.71,7.71C15.47,7.71 15.24,7.74 15,7.8C14.88,6.5 14.1,5.38 12.95,4.74C12.66,4.58 12.33,4.5 12,4.5V2M12,18V22H10V18H12M14,17.62V22H12V18.5C12.8,18.5 13.5,18.17 14,17.62Z"/>
-                </svg>
-                <span>مریم بانو</span>
+                <div class="logo-icon">🎈</div>
+                <span>کیدزلند</span>
             </a>
             <ul class="nav-menu">
-                <li><a href="#" class="nav-link active">خانه</a></li>
-                <li><a href="#products" class="nav-link">محصولات</a></li>
-                <li><a href="#about" class="nav-link">درباره ما</a></li>
+                <li><a href="#courses" class="nav-link">دوره‌های آموزشی</a></li>
+                <li><a href="#features" class="nav-link">چرا کیدزلند؟</a></li>
+                <li><a href="#testimonials" class="nav-link">نظرات والدین</a></li>
                 <li><a href="#contact" class="nav-link">تماس با ما</a></li>
             </ul>
-            <a href="tel:0211234567" class="cta-btn">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z"/>
-                </svg>
-                <span>مشاوره و سفارش</span>
-            </a>
+            <a href="#cta" class="nav-btn">پیش‌ثبت‌نام آنلاین</a>
         </div>
     </header>
 
@@ -876,121 +778,146 @@
     <section class="hero">
         <div class="container hero-grid">
             <div class="hero-content">
-                <h1>زیباترین لحظه‌ها را با گل‌های <span>مریم بانو</span> ماندگار کنید</h1>
-                <p>ارائه دهنده لوکس‌ترین باکس‌های گل، دسته‌گل‌های مناسبتی و دیزاین اختصاصی مجالس. ما در گالری گل مریم بانو، عشق و طراوت را در قالب هنر گل‌آرایی به شما و عزیزانتان هدیه می‌دهیم.</p>
-                <div class="hero-buttons">
-                    <a href="#products" class="cta-btn">مشاهده گل‌ها</a>
-                    <a href="#contact" class="btn-secondary">آدرس و اطلاعات تماس</a>
+                <span class="badge">🚀 ثبت‌نام ترم پاییز آغاز شد!</span>
+                <h1 class="hero-title">
+                    جایی برای شکوفایی <br>
+                    <span>استعدادهای طلایی</span> کودک شما
+                </h1>
+                <p class="hero-desc">
+                    در آکادمی خلاقیت کیدزلند، کودکان با بازی، سرگرمی و متدهای نوین آموزشی، مهارت‌های زندگی و خلاقیت خود را پرورش می‌دهند.
+                </p>
+                <div class="hero-actions">
+                    <a href="#cta" class="btn btn-primary">مشاوره رایگان و ثبت‌نام</a>
+                    <a href="#courses" class="btn btn-secondary">مشاهده دوره‌ها</a>
                 </div>
             </div>
             <div class="hero-visual">
-                <div class="hero-circle">
-                    <!-- Elegant Flower SVG -->
-                    <svg viewBox="0 0 24 24">
-                        <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A1,1 0 0,1 13,5A1,1 0 0,1 12,6A1,1 0 0,1 11,5A1,1 0 0,1 12,4M7,9A1,1 0 0,1 8,10A1,1 0 0,1 7,11A1,1 0 0,1 6,10A1,1 0 0,1 7,9M12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8M17,9A1,1 0 0,1 18,10A1,1 0 0,1 17,11A1,1 0 0,1 16,10A1,1 0 0,1 17,9M7,13A1,1 0 0,1 8,14A1,1 0 0,1 7,15A1,1 0 0,1 6,14A1,1 0 0,1 7,13M17,13A1,1 0 0,1 18,14A1,1 0 0,1 17,15A1,1 0 0,1 16,14A1,1 0 0,1 17,13M12,18A1,1 0 0,1 13,19A1,1 0 0,1 12,20A1,1 0 0,1 11,19A1,1 0 0,1 12,18Z"/>
-                    </svg>
+                <div class="blob-bg"></div>
+                <div class="hero-card hc-1" style="--r: -5deg;">
+                    <div class="hc-icon" style="background-color: #FFE66D;">🎨</div>
+                    <h4 style="font-weight: 800;">کارگاه نقاشی خلاق</h4>
+                    <p style="font-size: 0.85rem; color: #6c7a89;">پرورش نیمکره راست مغز</p>
+                </div>
+                <div class="hero-card hc-2" style="--r: 5deg;">
+                    <div class="hc-icon" style="background-color: #4ECDC4;">🤖</div>
+                    <h4 style="font-weight: 800;">رباتیک کودکان</h4>
+                    <p style="font-size: 0.85rem; color: #6c7a89;">تقویت تفکر الگوریتمی</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Features Section -->
-    <section class="features">
+    <section id="features" class="features">
         <div class="container">
-            <div class="section-title">
-                <h2>چرا گل فروشی مریم بانو؟</h2>
-                <p>ویژگی‌هایی که ما را در ارائه خدمات متمایز می‌کند</p>
+            <div class="section-header">
+                <h2 class="section-title">چرا آکادمی کیدزلند؟</h2>
+                <p class="section-desc">ما محیطی شاد، امن و پویا را برای رشد همه جانبه فرزند دلبند شما فراهم کرده‌ایم.</p>
             </div>
             <div class="features-grid">
                 <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24">
-                            <path d="M12,2C11.5,2 11,2.19 10.59,2.59L2.59,10.59C1.8,11.37 1.8,12.63 2.59,13.41L10.59,21.41C11.37,22.2 12.63,22.2 13.41,21.41L21.41,13.41C22.2,12.63 22.2,11.37 21.41,10.59L13.41,2.59C13,2.19 12.5,2 12,2M12,4L20,12L12,20L4,12L12,4M12,6A6,6 0 0,0 6,12A6,6 0 0,0 12,18A6,6 0 0,0 18,12A6,6 0 0,0 12,6M12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8Z"/>
-                        </svg>
-                    </div>
-                    <h3>تضمین تازگی و طراوت</h3>
-                    <p>تمام گل‌ها به صورت روزانه از بهترین باغ‌ها تهیه شده و با نهایت دقت نگهداری می‌شوند تا شاداب به دست شما برسند.</p>
+                    <div class="feature-icon">🧩</div>
+                    <h3>آموزش بازی‌محور</h3>
+                    <p>یادگیری عمیق مفاهیم علمی و مهارتی از طریق بازی‌های هدفمند و کار گروهی.</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24">
-                            <path d="M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M13,7H11V13L16.25,16.15L17,14.92L12.5,12.25V7H13Z"/>
-                        </svg>
-                    </div>
-                    <h3>ارسال سریع و مطمئن</h3>
-                    <p>سفارشات شما در سریع‌ترین زمان ممکن و در بسته‌بندی‌های مخصوص حمل گل ارسال می‌شوند تا هیچ آسیبی نبینند.</p>
+                    <div class="feature-icon">👩‍🏫</div>
+                    <h3>مربیان متخصص</h3>
+                    <p>بهره‌گیری از مجرب‌ترین روانشناسان و مربیان حوزه کودک و نوجوان کشور.</p>
                 </div>
                 <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24">
-                            <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M12,6A6,6 0 0,0 6,12A6,6 0 0,0 12,18A6,6 0 0,0 18,12A6,6 0 0,0 12,6M12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8Z"/>
-                        </svg>
-                    </div>
-                    <h3>دیزاین اختصاصی و مدرن</h3>
-                    <p>هنرمندان ما با توجه به سلیقه و مناسبت مورد نظر شما، زیباترین و مدرن‌ترین ترکیب‌های رنگی را خلق می‌کنند.</p>
+                    <div class="feature-icon">🛡️</div>
+                    <h3>امنیت و آرامش</h3>
+                    <p>محیطی کاملاً ایمن، مجهز به دوربین‌های مداربسته و سیستم‌های مراقبتی پیشرفته.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Products Section -->
-    <section id="products" class="products">
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container stats-grid">
+            <div class="stat-item">
+                <h3>+۱,۲۰۰</h3>
+                <p>فارغ‌التحصیل شاد</p>
+            </div>
+            <div class="stat-item">
+                <h3>۱۵</h3>
+                <p>دوره آموزشی فعال</p>
+            </div>
+            <div class="stat-item) ">
+                <h3>۳۵</h3>
+                <p>مربی متخصص و دلسوز</p>
+            </div>
+            <div class="stat-item">
+                <h3>۹۸٪</h3>
+                <p>رضایت والدین گرامی</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="courses">
         <div class="container">
-            <div class="section-title">
-                <h2>محصولات پرطرفدار ما</h2>
-                <p>مجموعه‌ای از زیباترین دیزاین‌ها متناسب با سلیقه شما</p>
+            <div class="section-header">
+                <h2 class="section-title">دوره‌های محبوب ما</h2>
+                <p class="section-desc">این دوره‌ها با توجه به رده‌های سنی مختلف و با هدف تقویت مهارت‌های خاص طراحی شده‌اند.</p>
             </div>
-            <div class="products-grid">
-                <!-- Product 1 -->
-                <div class="product-card">
-                    <span class="product-badge">ویژه</span>
-                    <div class="product-image-placeholder">
-                        <!-- Flower Bouquet Icon -->
-                        <svg viewBox="0 0 24 24">
-                            <path d="M12,2C11.38,2 10.74,2.15 10.14,2.45C9.07,3 8.3,4.04 8.08,5.23C7.83,5.1 7.55,5.03 7.25,5.03C5.43,5.03 3.96,6.5 3.96,8.32C3.96,9.58 4.67,10.68 5.72,11.23C5.27,11.83 5,12.58 5,13.39C5,15.21 6.47,16.68 8.29,16.68C8.75,16.68 9.19,16.58 9.59,16.41C10.14,17.38 11.13,18 12.25,18C12.78,18 13.29,17.86 13.74,17.62C14.3,18.46 15.25,19 16.34,19C18.16,19 19.63,17.53 19.63,15.71C19.63,14.65 19.13,13.71 18.36,13.1C18.77,12.5 19,11.78 19,11C19,9.18 17.53,7.71 15.71,7.71C15.47,7.71 15.24,7.74 15,7.8C14.88,6.5 14.1,5.38 12.95,4.74C12.66,4.58 12.33,4.5 12,4.5V2M12,18V22H10V18H12M14,17.62V22H12V18.5C12.8,18.5 13.5,18.17 14,17.62Z"/>
-                        </svg>
+            <div class="courses-grid">
+                <!-- Course 1 -->
+                <div class="course-card">
+                    <div class="course-banner cb-1">
+                        🎨
+                        <span class="course-tag">۴ تا ۷ سال</span>
                     </div>
-                    <div class="product-info">
-                        <h3 class="product-title">باکس گل آفتابگردان طلایی</h3>
-                        <p class="product-desc">ترکیبی پرانرژی و درخشان از گل‌های آفتابگردان تازه همراه با تزیین برگ‌های استوایی و روبان زرد حریر.</p>
-                        <div class="product-footer">
-                            <div class="product-price">۴۵۰,۰۰۰ <span>تومان</span></div>
-                            <a href="tel:0211234567" class="order-btn">سفارش تلفنی</a>
+                    <div class="course-body">
+                        <div class="course-meta">
+                            <span>مدت: ۱۲ جلسه</span>
+                            <span>ظرفیت: ۸ نفر</span>
+                        </div>
+                        <h3 class="course-title">کارگاه رنگ و خلاقیت</h3>
+                        <p class="course-desc">تقویت مهارت‌های حرکتی ظریف، آشنایی با رنگ‌ها و تخلیه هیجانات مثبت از طریق نقاشی و سفالگری.</p>
+                        <div class="course-footer">
+                            <span class="course-price">۱,۲۰۰,۰۰۰ تومان</span>
+                            <a href="#cta" class="course-btn">ثبت‌نام</a>
                         </div>
                     </div>
                 </div>
-
-                <!-- Product 2 -->
-                <div class="product-card">
-                    <span class="product-badge">محبوب</span>
-                    <div class="product-image-placeholder">
-                        <svg viewBox="0 0 24 24">
-                            <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A1,1 0 0,1 13,5A1,1 0 0,1 12,6A1,1 0 0,1 11,5A1,1 0 0,1 12,4M7,9A1,1 0 0,1 8,10A1,1 0 0,1 7,11A1,1 0 0,1 6,10A1,1 0 0,1 7,9M12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8M17,9A1,1 0 0,1 18,10A1,1 0 0,1 17,11A1,1 0 0,1 16,10A1,1 0 0,1 17,9M7,13A1,1 0 0,1 8,14A1,1 0 0,1 7,15A1,1 0 0,1 6,14A1,1 0 0,1 7,13M17,13A1,1 0 0,1 18,14A1,1 0 0,1 17,15A1,1 0 0,1 16,14A1,1 0 0,1 17,13M12,18A1,1 0 0,1 13,19A1,1 0 0,1 12,20A1,1 0 0,1 11,19A1,1 0 0,1 12,18Z"/>
-                        </svg>
+                <!-- Course 2 -->
+                <div class="course-card">
+                    <div class="course-banner cb-2">
+                        🤖
+                        <span class="course-tag">۶ تا ۱۰ سال</span>
                     </div>
-                    <div class="product-info">
-                        <h3 class="product-title">دسته‌گل مریم و رز مینیاتوری</h3>
-                        <p class="product-desc">ترکیب بی‌نظیر و خوش‌عطر گل‌های مریم اصیل ایرانی به همراه رزهای مینیاتوری زرد و سفید در پوشش کاغذی ضدآب مدرن.</p>
-                        <div class="product-footer">
-                            <div class="product-price">۶۸۰,۰۰۰ <span>تومان</span></div>
-                            <a href="tel:0211234567" class="order-btn">سفارش تلفنی</a>
+                    <div class="course-body">
+                        <div class="course-meta">
+                            <span>مدت: ۱۶ جلسه</span>
+                            <span>ظرفیت: ۶ نفر</span>
+                        </div>
+                        <h3 class="course-title">تفکر کامپیوتری و رباتیک</h3>
+                        <p class="course-desc">آموزش اصول اولیه برنامه‌نویسی اسکرچ جونیور و ساخت ربات‌های ساده جهت تقویت هوش منطقی ریاضی.</p>
+                        <div class="course-footer">
+                            <span class="course-price">۱,۸۰۰,۰۰۰ تومان</span>
+                            <a href="#cta" class="course-btn">ثبت‌نام</a>
                         </div>
                     </div>
                 </div>
-
-                <!-- Product 3 -->
-                <div class="product-card">
-                    <div class="product-image-placeholder">
-                        <svg viewBox="0 0 24 24">
-                            <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,6A6,6 0 0,1 18,12A6,6 0 0,1 12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6M12,8A4,4 0 0,0 8,12A4,4 0 0,0 12,16A4,4 0 0,0 16,12A4,4 0 0,0 12,8Z"/>
-                        </svg>
+                <!-- Course 3 -->
+                <div class="course-card">
+                    <div class="course-banner cb-3">
+                        🎭
+                        <span class="course-tag">۵ تا ۹ سال</span>
                     </div>
-                    <div class="product-info">
-                        <h3 class="product-title">سبد گل بهار نارنج</h3>
-                        <p class="product-desc">سبد چوبی دست‌ساز تزیین شده با گل‌های داوودی زرد، بابونه‌های وحشی و شکوفه‌های معطر بهاری.</p>
-                        <div class="product-footer">
-                            <div class="product-price">۵۲۰,۰۰۰ <span>تومان</span></div>
-                            <a href="tel:0211234567" class="order-btn">سفارش تلفنی</a>
+                    <div class="course-body">
+                        <div class="course-meta">
+                            <span>مدت: ۱۰ جلسه</span>
+                            <span>ظرفیت: ۱۰ نفر</span>
+                        </div>
+                        <h3 class="course-title">تئاتر خلاق و فن بیان</h3>
+                        <p class="course-desc">افزایش اعتماد به نفس، بهبود مهارت‌های ارتباطی و غلبه بر خجالت از طریق بازی‌های نمایشی و قصه‌گویی.</p>
+                        <div class="course-footer">
+                            <span class="course-price">۱,۴۰۰,۰۰۰ تومان</span>
+                            <a href="#cta" class="course-btn">ثبت‌نام</a>
                         </div>
                     </div>
                 </div>
@@ -998,134 +925,87 @@
         </div>
     </section>
 
-    <!-- About Us Section -->
-    <section id="about" class="about">
-        <div class="container about-grid">
-            <div class="about-visual">
-                <div class="about-box">
-                    <h3>داستان مریم بانو</h3>
-                    <p>ما از سال ۱۳۹۵ با عشق به طبیعت و گل‌ها کار خود را آغاز کردیم. هدف ما همواره خلق لبخند رضایت بر لبان شما با ارائه باکیفیت‌ترین گل‌ها بوده است.</p>
-                </div>
-            </div>
-            <div class="about-content">
-                <h2>هنر گل‌آرایی با عشق و اصالت</h2>
-                <p>در گل فروشی مریم بانو، هر شاخه گل داستانی برای گفتن دارد. ما معتقدیم گل‌ها بهترین و گویاترین زبان برای ابراز احساسات هستند. به همین دلیل، تک‌تک سفارشات شما با وسواس زیاد، سلیقه هنری و با استفاده از تازه‌ترین گل‌های دست‌چین شده دیزاین می‌شوند.</p>
-                <p>تیم متخصص ما آماده است تا برای تمامی مناسبت‌های شما از جمله جشن تولد، سالگرد ازدواج، مراسم‌های رسمی و افتتاحیه، بهترین و شایسته‌ترین طرح‌ها را اجرا کند.</p>
-                
-                <div class="stats-grid">
-                    <div class="stat-item">
-                        <span class="stat-number">+۵,۰۰۰</span>
-                        <span class="stat-label">مشتری رضایتمند</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">+۷ سال</span>
-                        <span class="stat-label">تجربه حرفه‌ای</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-number">+۱۵۰</span>
-                        <span class="stat-label">طرح اختصاصی</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
         <div class="container">
-            <div class="contact-card">
-                <div class="contact-info-panel">
-                    <div>
-                        <h3>ارتباط با مریم بانو</h3>
-                        <p>برای ثبت سفارشات خاص، مشاوره رایگان و دیزاین مراسم با ما در تماس باشید.</p>
-                    </div>
-                    <div class="contact-details">
-                        <div class="contact-item">
-                            <div class="contact-icon">
-                                <svg viewBox="0 0 24 24">
-                                    <path d="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z"/>
-                                </svg>
-                            </div>
-                            <div class="contact-text">
-                                <h4>شماره تماس مستقیم</h4>
-                                <p>۰۲۱-۱۲۳۴۵۶۷</p>
-                            </div>
-                        </div>
-                        <div class="contact-item">
-                            <div class="contact-icon">
-                                <svg viewBox="0 0 24 24">
-                                    <path d="M12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5M12,2A7,7 0 0,0 5,9C5,14.25 12,22 12,22C12,22 19,14.25 19,9A7,7 0 0,0 12,2Z"/>
-                                </svg>
-                            </div>
-                            <div class="contact-text">
-                                <h4>آدرس گالری</h4>
-                                <p>تهران، خیابان ولیعصر، نرسیده به میدان ونک، پلاک ۱۲۳ (مراجعه حضوری با هماهنگی قبلی)</p>
-                            </div>
+            <div class="section-header">
+                <h2 class="section-title">والدین درباره ما چه می‌گویند؟</h2>
+                <p class="section-desc">رضایت و لبخند فرزندان شما، بزرگترین افتخار و انگیزه برای تیم ماست.</p>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p>«تغییر رفتار آراد بعد از شرکت در کلاس‌های تئاتر خلاق فوق‌العاده بود. او حالا خیلی راحت‌تر با همسالانش ارتباط برقرار می‌کند و اعتماد به نفسش عالی شده.»</p>
+                    <div class="parent-info">
+                        <div class="parent-avatar" style="background-color: #FF6F91;">👩</div>
+                        <div>
+                            <h4 class="parent-name">مریم حسینی</h4>
+                            <span class="parent-role">مادر آراد (۶ ساله)</span>
                         </div>
                     </div>
                 </div>
-                <div class="contact-map-panel">
-                    <h3>ساعات کاری و مراجعه</h3>
-                    <p style="color: var(--text-light); margin-bottom: 25px;">ما همه روزه حتی در روزهای تعطیل آماده خدمت‌رسانی به شما عزیزان هستیم.</p>
-                    <div class="working-hours">
-                        <ul>
-                            <li>
-                                <span>شنبه تا پنجشنبه</span>
-                                <strong style="color: var(--primary-green);">۹:۰۰ صبح تا ۹:۰۰ شب</strong>
-                            </li>
-                            <li>
-                                <span>جمعه‌ها و روزهای تعطیل</span>
-                                <strong style="color: var(--primary-green);">۱۰:۰۰ صبح تا ۶:۰۰ عصر</strong>
-                            </li>
-                        </ul>
+                <div class="testimonial-card">
+                    <p>«کیدزلند فقط یک آموزشگاه نیست، یک خانواده واقعی است. پسرم هر روز با اشتیاق فراوان منتظر شروع کلاس رباتیکش هست. ممنون از مربیان دلسوز شما.»</p>
+                    <div class="parent-info">
+                        <div class="parent-avatar" style="background-color: #4D96FF;">👨</div>
+                        <div>
+                            <h4 class="parent-name">علیرضا رضایی</h4>
+                            <span class="parent-role">پدر بردیا (۸ ساله)</span>
+                        </div>
                     </div>
+                </div>
+                <div class="testimonial-card">
+                    <p>«محیط شاد، تمیز و بسیار ایمن آکادمی اولین چیزی بود که نظر من را جلب کرد. متدهای آموزشی کاملاً علمی و بدون فشار درسی هستند.»</p>
+                    <div class="parent-info">
+                        <div class="parent-avatar" style="background-color: #FFD93D;">👩</div>
+                        <div>
+                            <h4 class="parent-name">سارا محمدی</h4>
+                            <span class="parent-role">مادر باران (۵ ساله)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="cta" class="cta">
+        <div class="container">
+            <div class="cta-box">
+                <h2>به خانواده بزرگ کیدزلند بپیوندید!</h2>
+                <p>یک جلسه مشاوره و استعدادیابی رایگان، هدیه ما به فرزند خلاق شما. همین حالا نام و شماره تماس خود را برای ما ارسال کنید تا کارشناسان ما با شما تماس بگیرند.</p>
+                <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-top: 20px;">
+                    <span class="cta-btn" style="cursor: pointer;">تلفن مشاوره: ۰۲۱-۱۲۳۴۵۶۷۸ (نمونه)</span>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <h3>گل فروشی مریم بانو</h3>
-                    <p>تجربه‌ای متفاوت از خرید آنلاین گل و گیاه آپارتمانی با بهترین کیفیت و مناسب‌ترین قیمت‌ها. زیبایی و طراوت را به خانه‌های خود بیاورید.</p>
-                    <div class="social-links">
-                        <a href="#" class="social-btn" aria-label="اینستاگرام">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M7.8,2H16.2C19.4,2 22,4.6 22,7.8V16.2A5.8,5.8 0 0,1 16.2,22H7.8C4.6,22 2,19.4 2,16.2V7.8A5.8,5.8 0 0,1 7.8,2M12,7A5,5 0 0,0 7,12A5,5 0 0,0 12,17A5,5 0 0,0 17,12A5,5 0 0,0 12,7M12,9A3,3 0 0,1 15,12A3,3 0 0,1 12,15A3,3 0 0,1 9,12A3,3 0 0,1 12,9M18,5.75A0.75,0.75 0 0,0 17.25,6.5A0.75,0.75 0 0,0 18,7.25A0.75,0.75 0 0,0 18.75,6.5A0.75,0.75 0 0,0 18,5.75Z"/>
-                            </svg>
-                        </a>
-                        <a href="#" class="social-btn" aria-label="تلگرام">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M9.78,18.65L10.06,14.42L17.74,7.5C18.08,7.19 17.67,7.01 17.21,7.32L7.73,13.29L3.63,12C2.74,11.72 2.72,11.1 3.82,10.67L19.85,4.5C20.59,4.21 21.24,4.65 21,5.77L18.27,18.61C18.07,19.54 17.52,19.77 16.74,19.33L12.58,16.26L10.57,18.19C10.35,18.41 10.16,18.59 9.78,18.65Z"/>
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-                <div class="footer-links">
-                    <h4>دسترسی سریع</h4>
-                    <ul>
-                        <li><a href="#">صفحه اصلی</a></li>
-                        <li><a href="#products">محصولات ویژه</a></li>
-                        <li><a href="#about">درباره ما</a></li>
-                        <li><a href="#contact">تماس با ما</a></li>
-                    </ul>
-                </div>
-                <div class="footer-links">
-                    <h4>خدمات مشتریان</h4>
-                    <ul>
-                        <li><a href="#">راهنمای خرید و سفارش</a></li>
-                        <li><a href="#">شیوه‌های ارسال</a></li>
-                        <li><a href="#">سوالات متداول</a></li>
-                        <li><a href="#">قوانین و مقررات</a></li>
-                    </ul>
-                </div>
+    <footer id="contact" class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h3>🎈 آکادمی کیدزلند</h3>
+                <p style="margin-bottom: 20px; max-width: 400px;">کیدزلند بستری پویا و شاد برای کشف و پرورش استعدادهای نهفته کودکان با استفاده از متدهای روز دنیا است.</p>
+                <p>📍 آدرس: تهران، خیابان بهارستان، کوچه شادی، پلاک ۴ (آدرس نمونه)</p>
             </div>
-            <div class="copyright">
-                <p>تمامی حقوق مادی و معنوی این سایت متعلق به گل فروشی مریم بانو می‌باشد. طراحی شده با عشق و طراوت.</p>
+            <div class="footer-links">
+                <h4>دسترسی سریع</h4>
+                <ul>
+                    <li><a href="#">صفحه اصلی</a></li>
+                    <li><a href="#courses">دوره‌های آموزشی</a></li>
+                    <li><a href="#features">چرا کیدزلند؟</a></li>
+                    <li><a href="#testimonials">نظرات والدین</a></li>
+                </ul>
             </div>
+            <div class="footer-links">
+                <h4>ساعات کاری</h4>
+                <p style="margin-bottom: 10px;">شنبه تا چهارشنبه: ۸:۰۰ الی ۱۸:۰۰</p>
+                <p style="margin-bottom: 20px;">پنجشنبه‌ها: ۹:۰۰ الی ۱۴:۰۰</p>
+                <p>📧 ایمیل: info@example.com (نمونه)</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>کلیه حقوق مادی و معنوی این سایت متعلق به آکادمی فرضی کیدزلند می‌باشد. طراحی شده با عشق برای کودکان ایران زمین ❤️</p>
         </div>
     </footer>
 
