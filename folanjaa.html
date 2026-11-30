@@ -3,20 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مرسدس-بنز | تعریف دوباره لوکس و نوآوری</title>
+    <title>نمونه سایت شخصی و معرفی خدمات</title>
     <style>
-        /* Base Reset & Typography */
+        /* CSS Variables for Theme */
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --accent: #10b981;
+            --accent-glow: rgba(16, 185, 129, 0.15);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border-color: #334155;
+            --transition-speed: 0.3s;
+        }
+
+        /* Reset & Base Styles */
         *, *::before, *::after {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: Vazirmatn, Vazir, Tahoma, sans-serif;
-            background-color: #0a0a0a;
-            color: #ffffff;
-            line-height: 1.6;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.8;
             overflow-x: hidden;
         }
 
@@ -24,80 +42,30 @@
             font-family: inherit;
         }
 
-        /* Variables */
-        :root {
-            --primary-color: #ffffff;
-            --secondary-color: #00adef; /* EQ Electric Blue */
-            --bg-dark: #0a0a0a;
-            --bg-card: #121212;
-            --text-muted: #a0a0a0;
-            --border-color: #222222;
-            --transition: all 0.3s ease;
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: color var(--transition-speed) ease;
         }
 
-        /* Utility Classes */
+        /* Layout Container */
         .container {
+            width: 100%;
             max-width: 1200px;
             margin: 0 auto;
-            padding: 0 2rem;
+            padding: 0 24px;
         }
 
-        .btn {
-            display: inline-block;
-            padding: 0.8rem 2rem;
-            border: 1px solid var(--primary-color);
-            background: transparent;
-            color: var(--primary-color);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: var(--transition);
-            text-align: center;
-        }
-
-        .btn:hover {
-            background-color: var(--primary-color);
-            color: var(--bg-dark);
-        }
-
-        .btn-primary {
-            background-color: var(--primary-color);
-            color: var(--bg-dark);
-        }
-
-        .btn-primary:hover {
-            background-color: transparent;
-            color: var(--primary-color);
-        }
-
-        .section-title {
-            font-size: 2.5rem;
-            font-weight: 700;
-            text-align: center;
-            margin-bottom: 3rem;
-            letter-spacing: -1px;
-        }
-
-        .section-title span {
-            color: var(--text-muted);
-            display: block;
-            font-size: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 0.5rem;
-        }
-
-        /* Header */
+        /* Header & Navigation */
         header {
             position: fixed;
             top: 0;
             left: 0;
-            width: 100%;
-            z-index: 1000;
-            background-color: rgba(10, 10, 10, 0.95);
+            right: 0;
+            background-color: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border-color);
-            backdrop-filter: blur(10px);
+            z-index: 1000;
         }
 
         .nav-container {
@@ -107,641 +75,734 @@
             height: 80px;
         }
 
-        .logo svg {
-            width: 50px;
-            height: 50px;
-            fill: var(--primary-color);
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--accent);
         }
 
         .nav-menu {
             display: flex;
+            gap: 32px;
             list-style: none;
-            gap: 2.5rem;
         }
 
         .nav-link {
-            color: var(--text-muted);
-            text-decoration: none;
             font-size: 0.95rem;
             font-weight: 500;
-            transition: var(--transition);
+            color: var(--text-secondary);
+            position: relative;
+            padding: 8px 0;
         }
 
-        .nav-link:hover {
-            color: var(--primary-color);
+        .nav-link:hover, .nav-link.active {
+            color: var(--accent);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: width var(--transition-speed) ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .cta-btn {
+            background-color: var(--accent);
+            color: var(--bg-primary);
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px var(--accent-glow);
+            color: var(--bg-primary);
         }
 
         /* Hero Section */
         .hero {
+            padding: 180px 0 100px 0;
             position: relative;
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding-top: 80px;
-            background: radial-gradient(circle at center, #1a1a1a 0%, #050505 100%);
             overflow: hidden;
         }
 
-        /* Abstract glowing lines to simulate luxury car silhouette */
         .hero::before {
             content: '';
             position: absolute;
-            bottom: 10%;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80%;
-            height: 300px;
-            background: radial-gradient(ellipse at center, rgba(255,255,255,0.05) 0%, rgba(0,0,0,0) 70%);
-            pointer-events: none;
-        }
-
-        .hero-car-glow {
-            position: absolute;
-            bottom: 15%;
-            width: 100%;
-            max-width: 800px;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
-            box-shadow: 0 0 20px rgba(255,255,255,0.2);
+            top: -10%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background-color: var(--accent-glow);
+            filter: blur(120px);
+            border-radius: 50%;
+            z-index: -1;
         }
 
         .hero-content {
-            position: relative;
-            z-index: 10;
             max-width: 800px;
-            padding: 0 1rem;
-        }
-
-        .hero-title {
-            font-size: 4rem;
-            font-weight: 800;
-            line-height: 1.2;
-            margin-bottom: 1.5rem;
-            letter-spacing: -2px;
-        }
-
-        .hero-subtitle {
-            font-size: 1.25rem;
-            color: var(--text-muted);
-            margin-bottom: 2.5rem;
-            font-weight: 300;
-        }
-
-        .hero-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 1.5rem;
-        }
-
-        /* Features Section */
-        .features {
-            padding: 8rem 0;
-            background-color: #0d0d0d;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2.5rem;
-        }
-
-        .feature-card {
-            background-color: var(--bg-card);
-            padding: 3rem 2rem;
-            border: 1px solid var(--border-color);
-            transition: var(--transition);
+            margin: 0 auto;
             text-align: center;
         }
 
-        .feature-card:hover {
-            border-color: rgba(255, 255, 255, 0.3);
-            transform: translateY(-5px);
-        }
-
-        .feature-icon {
-            margin-bottom: 1.5rem;
+        .hero-badge {
             display: inline-block;
-        }
-
-        .feature-icon svg {
-            width: 40px;
-            height: 40px;
-            fill: var(--primary-color);
-        }
-
-        .feature-title {
-            font-size: 1.3rem;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--accent);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
             font-weight: 600;
-            margin-bottom: 1rem;
+            margin-bottom: 24px;
         }
 
-        .feature-desc {
-            color: var(--text-muted);
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 900;
+            line-height: 1.3;
+            margin-bottom: 24px;
+            color: var(--text-primary);
+        }
+
+        .hero-title span {
+            color: var(--accent);
+        }
+
+        .hero-description {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: background-color var(--transition-speed) ease, border-color var(--transition-speed) ease;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--bg-secondary);
+            border-color: var(--text-secondary);
+        }
+
+        /* Section General Styles */
+        section {
+            padding: 100px 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-tag {
+            color: var(--accent);
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            padding: 40px 30px;
+            border-radius: 16px;
+            transition: transform var(--transition-speed) ease, border-color var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            color: var(--accent);
+        }
+
+        .service-icon svg {
+            width: 28px;
+            height: 28px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+        }
+
+        .service-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+
+        .service-desc {
+            color: var(--text-secondary);
             font-size: 0.95rem;
             line-height: 1.7;
         }
 
-        /* Models Showcase Section */
-        .models {
-            padding: 8rem 0;
-            background-color: #0a0a0a;
-        }
-
-        .models-grid {
+        /* Portfolio Section */
+        .portfolio-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 3rem;
+            gap: 30px;
         }
 
-        .model-card {
-            background-color: var(--bg-card);
+        .portfolio-card {
+            background-color: var(--bg-secondary);
             border: 1px solid var(--border-color);
+            border-radius: 16px;
             overflow: hidden;
-            transition: var(--transition);
+            transition: transform var(--transition-speed) ease, border-color var(--transition-speed) ease;
         }
 
-        .model-card:hover {
-            border-color: rgba(255,255,255,0.2);
+        .portfolio-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--accent);
         }
 
-        .model-image-placeholder {
-            height: 240px;
-            background: linear-gradient(135deg, #1f1f1f 0%, #111111 100%);
-            position: relative;
+        .portfolio-img-placeholder {
+            height: 220px;
+            background: linear-gradient(135deg, var(--bg-tertiary) 0%, var(--bg-primary) 100%);
             display: flex;
             align-items: center;
             justify-content: center;
-            overflow: hidden;
-        }
-
-        /* Abstract Vector Car representation */
-        .model-image-placeholder svg {
-            width: 70%;
-            height: auto;
-            opacity: 0.15;
-            transition: var(--transition);
-        }
-
-        .model-card:hover .model-image-placeholder svg {
-            opacity: 0.3;
-            transform: scale(1.05);
-        }
-
-        .model-badge {
-            position: absolute;
-            top: 1rem;
-            right: 1rem;
-            background-color: rgba(0, 0, 0, 0.8);
-            border: 1px solid var(--border-color);
-            padding: 0.3rem 0.8rem;
-            font-size: 0.75rem;
-            font-weight: 600;
-            letter-spacing: 1px;
-        }
-
-        .model-info {
-            padding: 2rem;
-        }
-
-        .model-name {
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-        }
-
-        .model-tagline {
-            color: var(--secondary-color);
-            font-size: 0.9rem;
-            margin-bottom: 1rem;
-            font-weight: 500;
-        }
-
-        .model-desc {
             color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-bottom: 1.5rem;
-            height: 70px;
-            overflow: hidden;
+            font-size: 0.9rem;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
         }
 
-        .model-specs {
+        .portfolio-img-placeholder::after {
+            content: 'تصویر نمونه';
+            background-color: rgba(15, 23, 42, 0.6);
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        .portfolio-info {
+            padding: 24px;
+        }
+
+        .portfolio-tag {
+            font-size: 0.8rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: inline-block;
+        }
+
+        .portfolio-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .portfolio-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .portfolio-link {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .portfolio-link:hover {
+            color: var(--accent);
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            font-size: 1.05rem;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .skill-item {
+            width: 100%;
+        }
+
+        .skill-info {
             display: flex;
             justify-content: space-between;
-            border-top: 1px solid var(--border-color);
-            padding-top: 1.2rem;
-            font-size: 0.85rem;
-            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
         }
 
-        .spec-item strong {
-            display: block;
-            color: var(--primary-color);
-            font-size: 1rem;
-            margin-top: 0.2rem;
+        .skill-bar-bg {
+            height: 8px;
+            background-color: var(--bg-tertiary);
+            border-radius: 4px;
+            overflow: hidden;
         }
 
-        /* Heritage / Philosophy Section */
-        .heritage {
-            padding: 8rem 0;
-            background-color: #0d0d0d;
-            border-top: 1px solid var(--border-color);
+        .skill-bar-fill {
+            height: 100%;
+            background-color: var(--accent);
+            border-radius: 4px;
         }
 
-        .heritage-content {
+        /* Contact Section (No Forms, Static Info) */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
             display: flex;
             align-items: center;
-            gap: 4rem;
+            justify-content: center;
+            color: var(--accent);
+            flex-shrink: 0;
         }
 
-        .heritage-text {
-            flex: 1;
+        .contact-icon svg {
+            width: 22px;
+            height: 22px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
         }
 
-        .heritage-title {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 1.5rem;
-        }
-
-        .heritage-desc {
-            color: var(--text-muted);
+        .contact-details h4 {
             font-size: 1.1rem;
-            line-height: 1.8;
-            margin-bottom: 2rem;
+            font-weight: 700;
+            margin-bottom: 4px;
         }
 
-        .heritage-graphic {
-            flex: 1;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            position: relative;
+        .contact-details p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
         }
 
-        .circle-graphic {
-            width: 300px;
-            height: 300px;
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 50%;
+        .contact-map-placeholder {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            height: 350px;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            position: relative;
+            color: var(--text-muted);
+            text-align: center;
+            padding: 24px;
         }
 
-        .circle-graphic::before {
-            content: '';
-            position: absolute;
-            width: 110%;
-            height: 110%;
-            border: 1px dashed rgba(255,255,255,0.05);
-            border-radius: 50%;
-            animation: spin 60s linear infinite;
-        }
-
-        @keyframes spin {
-            100% { transform: rotate(360deg); }
-        }
-
-        .circle-graphic svg {
-            width: 120px;
-            height: 120px;
-            fill: var(--primary-color);
+        .contact-map-placeholder svg {
+            width: 48px;
+            height: 48px;
+            color: var(--accent);
+            margin-bottom: 16px;
         }
 
         /* Footer */
         footer {
-            background-color: #050505;
+            background-color: #090d16;
             border-top: 1px solid var(--border-color);
-            padding: 5rem 0 2rem 0;
+            padding: 40px 0;
+            text-align: center;
         }
 
-        .footer-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 3rem;
-            margin-bottom: 4rem;
-        }
-
-        .footer-col h4 {
-            font-size: 1.1rem;
-            font-weight: 600;
-            margin-bottom: 1.5rem;
-            color: var(--primary-color);
-        }
-
-        .footer-links {
-            list-style: none;
-        }
-
-        .footer-links li {
-            margin-bottom: 0.8rem;
-        }
-
-        .footer-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.9rem;
-            transition: var(--transition);
-        }
-
-        .footer-links a:hover {
-            color: var(--primary-color);
-        }
-
-        .footer-bottom {
-            border-top: 1px solid var(--border-color);
-            padding-top: 2rem;
+        .footer-content {
             display: flex;
-            justify-content: space-between;
+            flex-direction: column;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 1.5rem;
+            gap: 20px;
+        }
+
+        .footer-logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        .footer-logo span {
+            color: var(--accent);
+        }
+
+        .footer-text {
             color: var(--text-muted);
-            font-size: 0.85rem;
-        }
-
-        .footer-bottom-links {
-            display: flex;
-            gap: 1.5rem;
-        }
-
-        .footer-bottom-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            transition: var(--transition);
-        }
-
-        .footer-bottom-links a:hover {
-            color: var(--primary-color);
+            font-size: 0.9rem;
         }
 
         /* Responsive Design */
         @media (max-width: 992px) {
-            .heritage-content {
-                flex-direction: column;
-                text-align: center;
-                gap: 3rem;
+            .about-content, .contact-layout {
+                grid-template-columns: 1fr;
+                gap: 40px;
             }
             .hero-title {
-                font-size: 3rem;
+                font-size: 2.5rem;
             }
         }
 
         @media (max-width: 768px) {
             .nav-menu {
-                display: none; /* Simplified for single-page static without JS */
+                display: none; /* Simple static responsive approach: hide menu on mobile */
             }
             .hero-title {
-                font-size: 2.5rem;
-            }
-            .hero-subtitle {
-                font-size: 1.1rem;
-            }
-            .hero-buttons {
-                flex-direction: column;
-                align-items: stretch;
-            }
-            .section-title {
                 font-size: 2rem;
+            }
+            .hero-description {
+                font-size: 1rem;
+            }
+            .portfolio-grid {
+                grid-template-columns: 1fr;
             }
         }
     </style>
 </head>
 <body>
 
-    <!-- Header -->
+    <!-- Header / Navigation -->
     <header>
         <div class="container nav-container">
-            <div class="logo">
-                <!-- Mercedes-Benz Star SVG -->
-                <svg viewBox="0 0 100 100" aria-label="Mercedes-Benz Logo">
-                    <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="1.5" fill="none" />
-                    <path d="M50,5 L50,47 L14,26 Z" />
-                    <path d="M50,5 L50,47 L86,26 Z" />
-                    <path d="M50,47 L14,26 L50,88 Z" />
-                    <path d="M50,47 L86,26 L50,88 Z" />
-                </svg>
-            </div>
-            <nav>
-                <ul class="nav-menu">
-                    <li><a href="#hero" class="nav-link">صفحه اصلی</a></li>
-                    <li><a href="#features" class="nav-link">نوآوری‌ها</a></li>
-                    <li><a href="#models" class="nav-link">مدل‌ها</a></li>
-                    <li><a href="#heritage" class="nav-link">اصالت ما</a></li>
-                </ul>
-            </nav>
-            <div>
-                <a href="#models" class="btn">مشاهده خودروها</a>
-            </div>
+            <a href="#" class="logo">
+                <span>توسعه‌دهنده</span>نمونه
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#hero" class="nav-link active">خانه</a></li>
+                <li><a href="#services" class="nav-link">خدمات</a></li>
+                <li><a href="#portfolio" class="nav-link">نمونه کارها</a></li>
+                <li><a href="#about" class="nav-link">درباره من</a></li>
+                <li><a href="#contact" class="nav-link">تماس</a></li>
+            </ul>
+            <a href="#contact" class="cta-btn">شروع پروژه</a>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section id="hero" class="hero">
-        <div class="hero-content">
-            <h1 class="hero-title">بهترین یا هیچ</h1>
-            <p class="hero-subtitle">تجربه رانندگی با شاهکارهای مهندسی آلمان. تلفیقی بی‌نظیر از اصالت، لوکس بودن و فناوری‌های آینده‌نگرانه.</p>
-            <div class="hero-buttons">
-                <a href="#models" class="btn btn-primary">کاوش در مدل‌ها</a>
-                <a href="#heritage" class="btn">داستان مرسدس</a>
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <span class="hero-badge">طراحی و توسعه وب‌سایت‌های مدرن</span>
+                    <h1 class="hero-title">خلاقیت در طراحی، <span>دقت در اجرا</span></h1>
+                    <p class="hero-description">
+                        ما به شما کمک می‌کنیم تا ایده‌های دیجیتال خود را به واقعیت تبدیل کنید. با استفاده از مدرن‌ترین تکنولوژی‌ها، وب‌سایت‌هایی سریع، بهینه و زیبا برای کسب‌وکار شما خلق می‌کنیم.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#portfolio" class="cta-btn">مشاهده نمونه کارها</a>
+                        <a href="#contact" class="btn-secondary">مشاوره رایگان</a>
+                    </div>
+                </div>
             </div>
-        </div>
-        <div class="hero-car-glow"></div>
-    </section>
+        </section>
 
-    <!-- Features Section -->
-    <section id="features" class="features">
-        <div class="container">
-            <div class="section-title">
-                <span>چرا مرسدس-بنز؟</span>
-                پیشگام در مهندسی و نوآوری
+        <!-- Services Section -->
+        <section id="services">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">خدمات ما</span>
+                    <h2 class="section-title">چه کارهایی انجام می‌دهیم؟</h2>
+                </div>
+                <div class="services-grid">
+                    <!-- Service 1 -->
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                            </svg>
+                        </div>
+                        <h3 class="service-title">طراحی رابط کاربری (UI/UX)</h3>
+                        <p class="service-desc">طراحی ظاهری زیبا و کاربرپسند متناسب با هویت برند شما، با تمرکز بر تجربه کاربری عالی و دسترسی‌پذیری بالا.</p>
+                    </div>
+                    <!-- Service 2 -->
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M16.5 9.4 7.55 4.24a1.79 1.79 0 0 0-2.5 1.55v12.42a1.79 1.79 0 0 0 2.5 1.55l8.95-5.16a1.79 1.79 0 0 0 0-3.1z"/>
+                            </svg>
+                        </div>
+                        <h3 class="service-title">توسعه فرانت‌اند</h3>
+                        <p class="service-desc">پیاده‌سازی طرح‌های گرافیکی با کدهای تمیز، بهینه و واکنش‌گرا (Responsive) با استفاده از جدیدترین متدولوژی‌ها.</p>
+                    </div>
+                    <!-- Service 3 -->
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                            </svg>
+                        </div>
+                        <h3 class="service-title">بهینه‌سازی سرعت و سئو</h3>
+                        <p class="service-desc">افزایش سرعت بارگذاری صفحات و رعایت استانداردهای فنی سئو جهت کسب رتبه‌های برتر در نتایج موتورهای جستجو.</p>
+                    </div>
+                </div>
             </div>
-            <div class="features-grid">
-                <!-- Feature 1 -->
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24">
-                            <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M12,6A6,6 0 0,0 6,12A6,6 0 0,0 12,18A6,6 0 0,0 18,12A6,6 0 0,0 12,6M12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8Z" />
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">رانندگی خودران هوشمند</h3>
-                    <p class="feature-desc">سیستم‌های پیشرفته کمکی راننده (Drive Pilot) با سطح جدیدی از ایمنی و آسایش در مسیرهای طولانی.</p>
-                </div>
-                <!-- Feature 2 -->
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24">
-                            <path d="M12,2L1,21H23L12,2M12,6L19.53,19H4.47L12,6M11,10V14H13V10H11M11,16V18H13V16H11Z" />
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">ایمنی بی‌رقیب</h3>
-                    <p class="feature-desc">دهه‌ها پیشتازی در تست‌های تصادف و ابداع سیستم‌های ایمنی فعال و غیرفعال برای حفاظت از جان شما.</p>
-                </div>
-                <!-- Feature 3 -->
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24">
-                            <path d="M12,2C11.5,2 11,2.19 10.59,2.59L2.59,10.59C1.8,11.37 1.8,12.63 2.59,13.41L10.59,21.41C11.37,22.2 12.63,22.2 13.41,21.41L21.41,13.41C22.2,12.63 22.2,11.37 21.41,10.59L13.41,2.59C13,2.19 12.5,2 12,2M12,4L20,12L12,20L4,12L12,4M12,6A6,6 0 0,0 6,12A6,6 0 0,0 12,18A6,6 0 0,0 18,12A6,6 0 0,0 12,6Z" />
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">لوکسِ پایدار</h3>
-                    <p class="feature-desc">استفاده از مواد اولیه بازیافتی باکیفیت و چرم‌های گیاهی در کنار طراحی‌های ارگونومیک خیره‌کننده.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Models Section -->
-    <section id="models" class="models">
-        <div class="container">
-            <div class="section-title">
-                <span>مجموعه بی‌نظیر ما</span>
-                مدل‌های برجسته مرسدس-بنز
-            </div>
-            <div class="models-grid">
-                <!-- Model 1: S-Class -->
-                <div class="model-card">
-                    <div class="model-image-placeholder">
-                        <span class="model-badge">بنزین / هیبرید</span>
-                        <!-- Abstract Car Silhouette SVG -->
-                        <svg viewBox="0 0 200 100">
-                            <path d="M10,70 Q30,65 70,40 Q110,30 150,45 Q180,55 190,70 L190,80 L10,80 Z" fill="none" stroke="currentColor" stroke-width="2"/>
-                            <circle cx="45" cy="80" r="12" fill="none" stroke="currentColor" stroke-width="2"/>
-                            <circle cx="155" cy="80" r="12" fill="none" stroke="currentColor" stroke-width="2"/>
-                        </svg>
-                    </div>
-                    <div class="model-info">
-                        <h3 class="model-name">Mercedes-Benz S-Class</h3>
-                        <p class="model-tagline">معیار جهانی خودروهای لوکس</p>
-                        <p class="model-desc">کلاس S همواره مظهر شکوه، نوآوری‌های دیجیتال و سواری فوق‌العاده نرم بوده است. خودرویی برای رهبران جهان.</p>
-                        <div class="model-specs">
-                            <div class="spec-item">قدرت موتور<strong>۵۰۳ اسب بخار</strong></div>
-                            <div class="spec-item">شتاب ۰ تا ۱۰۰<strong>۴.۴ ثانیه</strong></div>
+        <!-- Portfolio Section -->
+        <section id="portfolio">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">نمونه کارها</span>
+                    <h2 class="section-title">آخرین پروژه‌های انجام شده</h2>
+                </div>
+                <div class="portfolio-grid">
+                    <!-- Project 1 -->
+                    <div class="portfolio-card">
+                        <div class="portfolio-img-placeholder"></div>
+                        <div class="portfolio-info">
+                            <span class="portfolio-tag">فروشگاهی (نمونه)</span>
+                            <h3 class="portfolio-title">پلتفرم فروشگاهی آنلاین شیک‌شاپ</h3>
+                            <p class="portfolio-desc">یک طراحی مدرن و مینیمال برای فروشگاه پوشاک با قابلیت فیلترینگ پیشرفته و سبد خرید پویا.</p>
+                            <span class="portfolio-link">مشاهده جزئیات پروژه &larr;</span>
                         </div>
                     </div>
-                </div>
-
-                <!-- Model 2: EQS -->
-                <div class="model-card">
-                    <div class="model-image-placeholder">
-                        <span class="model-badge" style="color: var(--secondary-color); border-color: var(--secondary-color);">تمام الکتریکی</span>
-                        <!-- Abstract Aerodynamic Silhouette SVG -->
-                        <svg viewBox="0 0 200 100">
-                            <path d="M15,72 Q40,55 80,35 Q130,32 170,50 Q185,60 190,72 L190,80 L15,80 Z" fill="none" stroke="currentColor" stroke-width="2"/>
-                            <circle cx="48" cy="80" r="12" fill="none" stroke="currentColor" stroke-width="2"/>
-                            <circle cx="152" cy="80" r="12" fill="none" stroke="currentColor" stroke-width="2"/>
-                        </svg>
-                    </div>
-                    <div class="model-info">
-                        <h3 class="model-name">Mercedes-Benz EQS</h3>
-                        <p class="model-tagline" style="color: var(--secondary-color);">آینده لوکس الکتریکی</p>
-                        <p class="model-desc">آیرودینامیک‌ترین خودروی تولید انبوه جهان مجهز به صفحه نمایش یکپارچه هایپراسکرین و برد مسافتی شگفت‌انگیز.</p>
-                        <div class="model-specs">
-                            <div class="spec-item">مسافت پیمایش<strong>۷۷۰ کیلومتر</strong></div>
-                            <div class="spec-item">ظرفیت باتری<strong>۱۰۷.۸ کیلووات</strong></div>
+                    <!-- Project 2 -->
+                    <div class="portfolio-card">
+                        <div class="portfolio-img-placeholder"></div>
+                        <div class="portfolio-info">
+                            <span class="portfolio-tag">شرکتی (نمونه)</span>
+                            <h3 class="portfolio-title">وب‌سایت شرکت فناوری آریا</h3>
+                            <p class="portfolio-desc">طراحی و توسعه وب‌سایت چندزبانه با پنل مدیریت اختصاصی و سرعت بارگذاری فوق‌العاده بالا.</p>
+                            <span class="portfolio-link">مشاهده جزئیات پروژه &larr;</span>
                         </div>
                     </div>
-                </div>
-
-                <!-- Model 3: G-Class -->
-                <div class="model-card">
-                    <div class="model-image-placeholder">
-                        <span class="model-badge">آفرود / لوکس</span>
-                        <!-- Abstract Boxy G-Class Silhouette SVG -->
-                        <svg viewBox="0 0 200 100">
-                            <path d="M20,75 L20,45 L60,40 L140,40 L175,55 L175,75 Z" fill="none" stroke="currentColor" stroke-width="2"/>
-                            <circle cx="50" cy="75" r="12" fill="none" stroke="currentColor" stroke-width="2"/>
-                            <circle cx="145" cy="75" r="12" fill="none" stroke="currentColor" stroke-width="2"/>
-                        </svg>
-                    </div>
-                    <div class="model-info">
-                        <h3 class="model-name">Mercedes-Benz G-Class</h3>
-                        <p class="model-tagline">قدرت بی حد و مرز، اصالت بی‌پایان</p>
-                        <p class="model-desc">نماد آفرود لوکس جهان با طراحی نمادین جعبه‌ای شکل که بیش از چهار دهه اصالت خود را با قدرت حفظ کرده است.</p>
-                        <div class="model-specs">
-                            <div class="spec-item">موتور<strong>V8 توئین توربو</strong></div>
-                            <div class="spec-item">توانایی صعود<strong>۱۰۰ درصد شیب</strong></div>
+                    <!-- Project 3 -->
+                    <div class="portfolio-card">
+                        <div class="portfolio-img-placeholder"></div>
+                        <div class="portfolio-info">
+                            <span class="portfolio-tag">اپلیکیشن تحت وب (نمونه)</span>
+                            <h3 class="portfolio-title">داشبورد مدیریتی تسک‌مدیر</h3>
+                            <p class="portfolio-desc">ابزار آنلاین مدیریت پروژه‌ها و وظایف تیمی با قابلیت نمایش نمودارهای پیشرفت کار.</p>
+                            <span class="portfolio-link">مشاهده جزئیات پروژه &larr;</span>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Heritage Section -->
-    <section id="heritage" class="heritage">
-        <div class="container heritage-content">
-            <div class="heritage-text">
-                <h2 class="heritage-title">بیش از ۱۳۰ سال نوآوری مستمر</h2>
-                <p class="heritage-desc">
-                    از زمانی که کارل بنز اولین خودروی جهان را در سال ۱۸۸۶ اختراع کرد، ما همواره در حال بازتعریف مفهوم جابجایی بوده‌ایم. مرسدس-بنز تنها یک خودرو نیست؛ بلکه نمادی از جاه‌طلبی بشر برای دستیابی به کمال مهندسی، ایمنی بی‌نقص و تجمل اصیل است. هر خودرویی که نشان ستاره سه پر را بر پیشانی دارد، حامل این میراث گرانبهاست.
-                </p>
-                <a href="#models" class="btn btn-primary">مشاهده آینده تحرک</a>
-            </div>
-            <div class="heritage-graphic">
-                <div class="circle-graphic">
-                    <!-- Mercedes Star inside heritage graphic -->
-                    <svg viewBox="0 0 100 100">
-                        <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="1.5" fill="none" />
-                        <path d="M50,5 L50,47 L14,26 Z" />
-                        <path d="M50,5 L50,47 L86,26 Z" />
-                        <path d="M50,47 L14,26 L50,88 Z" />
-                        <path d="M50,47 L86,26 L50,88 Z" />
-                    </svg>
+        <!-- About Section -->
+        <section id="about">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <span class="section-tag">درباره من</span>
+                        <h3>توسعه‌دهنده خلاق و متعهد به کیفیت</h3>
+                        <p>من به عنوان یک طراح و توسعه‌دهنده وب با بیش از چندین سال تجربه (به عنوان نمونه)، همواره در تلاش هستم تا با تلفیق هنر طراحی و دانش فنی، وب‌سایت‌هایی کارآمد و جذاب خلق کنم. تمرکز اصلی من بر نوشتن کدهای تمیز، بهینه‌سازی عملکرد و ارائه بهترین تجربه کاربری است.</p>
+                        <p>یادگیری مستمر تکنولوژی‌های جدید و به‌روز نگه‌داشتن دانش فنی، از اصول همیشگی کار من است.</p>
+                    </div>
+                    <div class="skills-container">
+                        <!-- Skill 1 -->
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>HTML5 / CSS3 / Sass</span>
+                                <span>۹۵٪</span>
+                            </div>
+                            <div class="skill-bar-bg">
+                                <div class="skill-bar-fill" style="width: 95%;"></div>
+                            </div>
+                        </div>
+                        <!-- Skill 2 -->
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>JavaScript / ES6</span>
+                                <span>۸۵٪</span>
+                            </div>
+                            <div class="skill-bar-bg">
+                                <div class="skill-bar-fill" style="width: 85%;"></div>
+                            </div>
+                        </div>
+                        <!-- Skill 3 -->
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>UI/UX Design (Figma)</span>
+                                <span>۸۰٪</span>
+                            </div>
+                            <div class="skill-bar-bg">
+                                <div class="skill-bar-fill" style="width: 80%;"></div>
+                            </div>
+                        </div>
+                        <!-- Skill 4 -->
+                        <div class="skill-item">
+                            <div class="skill-info">
+                                <span>Responsive Web Design</span>
+                                <span>۹۰٪</span>
+                            </div>
+                            <div class="skill-bar-bg">
+                                <div class="skill-bar-fill" style="width: 90%;"></div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">ارتباط با ما</span>
+                    <h2 class="section-title">بیایید با هم همکاری کنیم</h2>
+                </div>
+                <div class="contact-layout">
+                    <div class="contact-info">
+                        <!-- Contact Item 1 -->
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                    <polyline points="22,6 12,13 2,6"/>
+                                </svg>
+                            </div>
+                            <div class="contact-details">
+                                <h4>پست الکترونیک (نمونه)</h4>
+                                <p>info@example.com</p>
+                            </div>
+                        </div>
+                        <!-- Contact Item 2 -->
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                </svg>
+                            </div>
+                            <div class="contact-details">
+                                <h4>تلفن تماس (نمونه)</h4>
+                                <p>۰۲۱-۱۲۳۴۵۶۷۸</p>
+                            </div>
+                        </div>
+                        <!-- Contact Item 3 -->
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                    <circle cx="12" cy="10" r="3"/>
+                                </svg>
+                            </div>
+                            <div class="contact-details">
+                                <h4>موقعیت مکانی (نمونه)</h4>
+                                <p>تهران، میدان آزادی، خیابان نمونه</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-map-placeholder">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/>
+                            <line x1="8" y1="2" x2="8" y2="18"/>
+                            <line x1="16" y1="6" x2="16" y2="22"/>
+                        </svg>
+                        <p>نقشه فرضی محل کار شما در این بخش قرار می‌گیرد.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <!-- Footer -->
     <footer>
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-col">
-                    <h4>مرسدس-بنز</h4>
-                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 1rem;">
-                        تلاش ما همواره ارائه بالاترین استانداردهای کیفیت، نوآوری و طراحی در صنعت خودروی جهان است.
-                    </p>
-                </div>
-                <div class="footer-col">
-                    <h4>مدل‌ها</h4>
-                    <ul class="footer-links">
-                        <li><a href="#models">کلاس S</a></li>
-                        <li><a href="#models">کلاس G</a></li>
-                        <li><a href="#models">سری الکتریکی EQS</a></li>
-                        <li><a href="#models">کلاس E</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>نوآوری‌ها</h4>
-                    <ul class="footer-links">
-                        <li><a href="#features">فناوری خودران</a></li>
-                        <li><a href="#features">پیشرانه‌های برقی</a></li>
-                        <li><a href="#features">سیستم‌های ایمنی</a></li>
-                        <li><a href="#features">طراحی پایدار</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>ارتباط با ما (نمونه)</h4>
-                    <ul class="footer-links">
-                        <li><a href="#">دفتر مرکزی (نمونه)</a></li>
-                        <li><a href="#">تلفن پشتیبانی (نمونه)</a></li>
-                        <li><a href="#">نمایندگی‌ها (نمونه)</a></li>
-                    </ul>
-                </div>
+        <div class="container footer-content">
+            <div class="footer-logo">
+                <span>توسعه‌دهنده</span>نمونه
             </div>
-            <div class="footer-bottom">
-                <p>تمامی حقوق این وب‌سایت محفوظ و صرفاً یک نمونه طراحی است. © ۲۰۲۴</p>
-                <div class="footer-bottom-links">
-                    <a href="#">حریم خصوصی</a>
-                    <a href="#">شرایط استفاده</a>
-                    <a href="#">کوکی‌ها</a>
-                </div>
-            </div>
+            <p class="footer-text">© ۱۴۰۲ تمامی حقوق این وب‌سایت متعلق به نمونه کاربری می‌باشد (طراحی شده برای دمو).</p>
         </div>
     </footer>
 
